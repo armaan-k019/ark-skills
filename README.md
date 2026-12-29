@@ -33,6 +33,14 @@ Written in December 2026 from the requests that repeated across Armaan's Claude 
 - **repo-cleanup**: Reads a whole project, removes what nothing uses, proves the build and pages are the same, and lists what it was unsure about.
 - **agent-graph**: Designs a graph of agents (roles, models, inputs, outputs, handoffs), checks it with `scripts/graph.py`, draws it in Mermaid, and runs it with Claude Code subagents.
 
+### Repo tune-up skills
+
+Written on 2026-12-29 from a pass over many repos the night before, not adapted from a third party. The scripts are tested; the skills have not been evaluated against a no-skill baseline.
+
+- **repo-tuneup**: Fixes real bugs and speeds up a repo without changing its output: baseline first, a failing test behind each fix, before and after numbers, old and new outputs compared, and one PR that waits for approval.
+- **solo-repo-check**: Checks that a repo has no collaborators, invitations, or other authors before anything is changed. `scripts/solo_check.py` is read only and treats "could not tell" as no.
+- **offline-tests**: Runs a test suite with the network blocked, then puts a guard in the suite and fakes what needed it. `scripts/offline.sh` does the blocking (macOS).
+
 ### armaankazi.com workflow skills
 
 Written in November 2026 from the patterns that repeated across the armaankazi.com project threads, not adapted from a third party.
@@ -207,7 +215,11 @@ ark-skills/
 │   └── SKILL.md, scripts/ranked-papers.mjs, scripts/ranked-papers.test.mjs
 ├── agent-graph/
 │   └── SKILL.md, examples/feature.json, scripts/graph.py, scripts/test_graph.py
-├── run-it-here/, owner-steps/, experience-lines/, repo-cleanup/,
+├── solo-repo-check/
+│   └── SKILL.md, scripts/solo_check.py, scripts/test_solo_check.py
+├── offline-tests/
+│   └── SKILL.md, scripts/offline.sh, scripts/test_offline.py
+├── repo-tuneup/, run-it-here/, owner-steps/, experience-lines/, repo-cleanup/,
 │   spec-writing/, visual-loop/, model-routing/
 │   └── SKILL.md
 ├── contexts/
