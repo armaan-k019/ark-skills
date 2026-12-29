@@ -14,6 +14,8 @@ Written for this repo from the efficiency run of 2026-09-30 (ark-skills `docs/ru
 - A one-off question in a short session. The overhead of routing is not worth it below a few subagents.
 - Choosing a model for a skill-creator eval's test runs. An eval measures a skill on a model; the model is part of the question, not a cost choice (step 1).
 
+`agent-graph` decides which agents a task needs; this skill decides what each runs on.
+
 ## Step 1: Decide a subagent's model by the kind of work, and pass it on the call
 
 The rule: mechanical work (running commands, collecting output, grading assertions against a known answer, file search) goes to the cheapest model shown to do it; judgment work (review, planning, evaluating a paper, a design, or a quality comparison) goes to the strongest available.

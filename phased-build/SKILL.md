@@ -82,6 +82,8 @@ Judgment-heavy, low-token phases (plan, review, adversarial review) get the stro
 
 ## Parallel work
 
+When the work splits into more than two parallel pieces, or needs several handoffs, draw it first with `agent-graph`, which checks that no two agents can write the same files.
+
 Independent slices can run in parallel sessions only if they touch disjoint files. Give each its own git worktree and branch (`git worktree add ../<repo>-<slice> -b <branch>`), and merge them one at a time with `verify-before-done` after each merge.
 
 ## Checklist before reporting the task done

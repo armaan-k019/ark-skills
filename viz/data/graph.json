@@ -14,63 +14,63 @@
       "label": "Review and honesty",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 18
+      "line": 20
     },
     {
       "id": "research",
       "label": "Research",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 28
+      "line": 30
     },
     {
       "id": "skill-management",
       "label": "Skill management",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 40
+      "line": 43
     },
     {
       "id": "domain",
       "label": "Domain",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 49
+      "line": 52
     },
     {
       "id": "site-work",
       "label": "Site work",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 58
+      "line": 61
     },
     {
       "id": "learning",
       "label": "Learning",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 69
+      "line": 78
     },
     {
       "id": "vendored",
       "label": "Vendored",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 76
+      "line": 85
     },
     {
       "id": "agents",
       "label": "Agents",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 91
+      "line": 100
     },
     {
       "id": "hooks",
       "label": "Hooks",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 99
+      "line": 108
     }
   ],
   "nodes": [
@@ -95,6 +95,17 @@
       },
       "eval_status": "unmeasured",
       "family": "review-and-honesty",
+      "vendored": false
+    },
+    {
+      "id": "skill:agent-graph",
+      "kind": "skill",
+      "name": "agent-graph",
+      "path": "agent-graph/SKILL.md",
+      "lines": 152,
+      "description": "Design a graph of agents for a task and run it. Nodes are agents with a role, model, tools, inputs, and outputs; edges are the handoffs between them; independent work runs side by side. Produces a checked graph file, a Mermaid diagram, and a run plan, then carries it out with Claude Code subagents or a workflow. Use when asked to \"make an agent graph\", \"design a multi-agent workflow\", \"split this across agents\", \"run agents in parallel on this\", \"orchestrate this\", or when a task has several parts that do not depend on each other. Not the skills graph in viz/, which draws this repo.",
+      "eval_status": "unmeasured",
+      "family": "build-discipline",
       "vendored": false
     },
     {
@@ -158,6 +169,17 @@
       },
       "eval_status": "unmeasured",
       "family": "review-and-honesty",
+      "vendored": false
+    },
+    {
+      "id": "skill:experience-lines",
+      "kind": "skill",
+      "name": "experience-lines",
+      "path": "experience-lines/SKILL.md",
+      "lines": 85,
+      "description": "Write or tighten the lines that describe Armaan's work (the Experience, Research, and Organizations entries on armaankazi.com, project one-liners, and r\u00e9sum\u00e9 bullets) from facts checked in the repo, in the one-line style Armaan set. Use when asked for \"a line for the site\", \"r\u00e9sum\u00e9 bullets\", \"update my experience\", \"write up this project\", \"add this to my resume\", \"make this shorter\", or when a finished project needs an entry. Not for demo pages (recruiter-demo-writer).",
+      "eval_status": "unmeasured",
+      "family": "site-work",
       "vendored": false
     },
     {
@@ -287,7 +309,7 @@
       "kind": "skill",
       "name": "model-routing",
       "path": "model-routing/SKILL.md",
-      "lines": 62,
+      "lines": 64,
       "description": "Decide which model a subagent runs on, when to end a long session and start a fresh one, and whether an eval is worth its cost, using the token counts ark-console reads from the transcripts. Use before spawning subagents for a run, when choosing a model for a named agent or a settings default, when a session has run for hours or its context is past 150k, before running a skill-creator eval, or when asked \"why is usage so high\" or \"which model should this agent use\".",
       "origin": {
         "from": "body",
@@ -299,11 +321,33 @@
       "vendored": false
     },
     {
+      "id": "skill:owner-steps",
+      "kind": "skill",
+      "name": "owner-steps",
+      "path": "owner-steps/SKILL.md",
+      "lines": 85,
+      "description": "Handle the parts of a job only Armaan can do (API keys, sign-ins, DNS records, installs that need a password, approvals, payments) by doing everything else first, then giving one exact step at a time and checking each before the next. Use when one job in hand is blocked on a key, login, account, domain, or permission, and when he asks \"tell me exactly what to do\", \"where do I put the key\", \"it got approved, now what\", or \"can you do it all?\". For a list of everything waiting on him across a project, use project-status.",
+      "eval_status": "unmeasured",
+      "family": "site-work",
+      "vendored": false
+    },
+    {
+      "id": "skill:paper-corpus",
+      "kind": "skill",
+      "name": "paper-corpus",
+      "path": "paper-corpus/SKILL.md",
+      "lines": 115,
+      "description": "Turn an abstract or research question into a list of about 20 papers that really relate to it, using Corvid's (kazi_lab, formerly KaziLab) free search steps, with off-topic seeds and bot-check pages removed, and build the corpus only after Armaan approves the cost. Use when asked to \"find papers that relate to my abstract\", \"make a corpus for this paper\", \"what should I read for this\", \"add these papers to Corvid\", or to clean junk out of a corpus. For searching by hand outside Corvid use literature-review; for the rules on what may enter a corpus see query-to-corpus.",
+      "eval_status": "unmeasured",
+      "family": "research",
+      "vendored": false
+    },
+    {
       "id": "skill:phased-build",
       "kind": "skill",
       "name": "phased-build",
       "path": "phased-build/SKILL.md",
-      "lines": 93,
+      "lines": 95,
       "description": "Run a coding task as gated phases (intake, research, plan, implement, review, verify, commit) where each phase writes one file the next phase reads, with two human approval gates. Use for any feature, change, bug fix, or refactor that touches more than one file or involves a real design choice, when orchestrating subagents or parallel sessions, or when asked to \"plan this out\", \"build this properly\", or \"run the full pipeline\".",
       "origin": {
         "from": "body",
@@ -396,8 +440,30 @@
       "kind": "skill",
       "name": "pr-sweep",
       "path": "pr-sweep/SKILL.md",
-      "lines": 73,
+      "lines": 75,
       "description": "Clear the open pull requests across Armaan's repos (my-portfolio, kazi_lab, ark-console, ark-skills, and any he names) in one pass, with a plan he approves first, a review where no bot reviewed, checks confirmed green, and merges in dependency order. Use when asked to \"resolve all open PRs\", \"clean up PRs\", \"merge everything that's ready\", or when a thread's work is done and its PRs need closing out.",
+      "eval_status": "unmeasured",
+      "family": "site-work",
+      "vendored": false
+    },
+    {
+      "id": "skill:prod-data-change",
+      "kind": "skill",
+      "name": "prod-data-change",
+      "path": "prod-data-change/SKILL.md",
+      "lines": 101,
+      "description": "Change a live database safely, whether by running migrations, deleting or fixing rows, relabeling, or loading a corpus. Confirms which database it is, previews exactly what will change, backs it up, gets Armaan's yes, makes the change, and checks the result in the database and on the live site. Use when asked to \"run the migration\", \"run it on Neon\", \"delete those papers\", \"clean up the data\", \"load the corpus\", \"fix the rows\", or \"reset\", and before any command that writes to Neon, Supabase, or another database real people or real research depend on.",
+      "eval_status": "unmeasured",
+      "family": "site-work",
+      "vendored": false
+    },
+    {
+      "id": "skill:project-status",
+      "kind": "skill",
+      "name": "project-status",
+      "path": "project-status/SKILL.md",
+      "lines": 71,
+      "description": "Say where a project stands in four short parts (done, broken, only you can do, next step), for one project or all of Armaan's, from the repos, PRs, deploys, and databases as they are right now. Use when asked \"where are we\", \"what's the status\", \"what exactly are we doing right now\", \"what's left\", \"what do I need to do\", \"give me a next steps list\", \"catch me up\", \"status on everything\", or when picking up a project after a break. Read only.",
       "eval_status": "unmeasured",
       "family": "site-work",
       "vendored": false
@@ -437,6 +503,17 @@
       "vendored": false
     },
     {
+      "id": "skill:repo-cleanup",
+      "kind": "skill",
+      "name": "repo-cleanup",
+      "path": "repo-cleanup/SKILL.md",
+      "lines": 96,
+      "description": "Go through a whole project, remove what it no longer needs, and prove nothing broke. Reads every file, takes a baseline, checks each removal against the ways a file can be used without being imported, commits in small groups, and lists what it was unsure about instead of deleting it. Use when asked to \"clean up the repo\", \"go through all my files and remove what's unneeded\", \"delete dead code\", \"remove unused files or packages\", or \"this project is a mess\". For one change's leftovers use simplify; for over-engineered code that is still used, use ponytail.",
+      "eval_status": "unmeasured",
+      "family": "build-discipline",
+      "vendored": false
+    },
+    {
       "id": "skill:review-paper",
       "kind": "skill",
       "name": "review-paper",
@@ -459,12 +536,23 @@
       "vendored": true
     },
     {
+      "id": "skill:run-it-here",
+      "kind": "skill",
+      "name": "run-it-here",
+      "path": "run-it-here/SKILL.md",
+      "lines": 83,
+      "description": "Get an app running on Armaan's Mac right now, on the right branch, and hand over the address and what to try, including on a phone. Handles busy ports, missing installs and env files, and stale servers. Use when asked to \"run it locally\", \"launch localhost\", \"open it up so I can see\", \"put the new code on localhost\", \"how do I see it now?\", \"show me the mobile view\", or \"how can I view it on my phone?\".",
+      "eval_status": "unmeasured",
+      "family": "site-work",
+      "vendored": false
+    },
+    {
       "id": "skill:scholar-evaluation",
       "kind": "skill",
       "name": "scholar-evaluation",
       "path": "scholar-evaluation/SKILL.md",
-      "lines": 87,
-      "description": "Evaluate a paper, abstract, proposal, thesis chapter, or literature review against a repeatable rubric, including checking whether each claim is supported by what its citation actually says. Use for pre-submission review of your own drafts (conference papers, abstracts, fellowship statements), reviewing others' papers, comparing papers, or requests like \"review my paper\", \"is this ready to submit\", or \"how strong is this study\".",
+      "lines": 97,
+      "description": "Find the specific weak spots in a piece of scholarly writing and fix them in order, by scoring it against a rubric and opening each cited source to check that it says what the text claims. Use for improving your own draft (abstract, thesis chapter, fellowship statement, literature review, or paper), checking citations and claims, comparing several papers, or requests like \"check my citations\", \"what's weak in this draft\", or \"how strong is this study\". Not for an accept or reject verdict from a named venue (review-paper) or for judging whether an idea is new (review-proposal).",
       "origin": {
         "from": "body",
         "text": "Adapted from the `scholar-evaluation` skill distributed in ECC (MIT, see `licenses/ECC-LICENSE`), with a self-review mode and design-research methods added.",
@@ -502,6 +590,17 @@
       "eval_status": "unmeasured",
       "family": "domain",
       "vendored": true
+    },
+    {
+      "id": "skill:ship-live",
+      "kind": "skill",
+      "name": "ship-live",
+      "path": "ship-live/SKILL.md",
+      "lines": 115,
+      "description": "Take one finished change from an open PR to checked on the live site. Runs the checks, says what merging will do, merges only on Armaan's word, applies waiting database migrations in the right order, waits for the deploy, tests the live pages, and ends with the link. Use when asked to \"merge\", \"ship it\", \"push it live\", \"push merge test\", \"deploy this\", \"is it live?\", \"can you check the deployed version?\", or \"why can't I see the change on my website?\", and after verify-before-done says DONE on work that has a deployed site. For clearing several PRs at once use pr-sweep.",
+      "eval_status": "unmeasured",
+      "family": "site-work",
+      "vendored": false
     },
     {
       "id": "skill:site-cohesion",
@@ -620,11 +719,11 @@
       "kind": "skill",
       "name": "verify-before-done",
       "path": "verify-before-done/SKILL.md",
-      "lines": 71,
+      "lines": 81,
       "description": "Run the project's real checks (build, typecheck, lint, tests, diff review) and report their actual output before claiming a coding task is done. Use this skill before saying a feature, fix, or refactor is complete, before committing a finished step, before opening a PR, and whenever a prompt asks for \"tsc + build verification\". Also use when asked \"is this done?\", \"does it work?\", or \"ready to merge?\".",
       "origin": {
         "from": "body",
-        "text": "Adapted from ECC's `verification-loop` skill (MIT, see `licenses/ECC-LICENSE`). Changes from the original: checks are discovered from the project instead of assumed, the coverage threshold and whole-repo grep scans were dropped, and the report format forbids claiming a check that was not run.",
+        "text": "Adapted from ECC's `verification-loop` skill (MIT, see `licenses/ECC-LICENSE`). Changes from the original: checks are discovered from the project instead of assumed, the coverage threshold and whole-repo grep scans were dropped, and the report format forbids claiming a check that was not run. In December 2026 it took in kazi_lab's `reviewing-own-work` (acceptance criteria, using the change once, reporting departures).",
         "line": 10,
         "license": "MIT"
       },
@@ -844,6 +943,84 @@
       ]
     },
     {
+      "id": "skill:agent-graph->skill:adversarial-review:skill-skill",
+      "source": "skill:agent-graph",
+      "target": "skill:adversarial-review",
+      "kind": "skill-skill",
+      "file": "agent-graph/SKILL.md",
+      "line": 23,
+      "lines": [
+        23
+      ]
+    },
+    {
+      "id": "skill:agent-graph->skill:model-routing:skill-skill",
+      "source": "skill:agent-graph",
+      "target": "skill:model-routing",
+      "kind": "skill-skill",
+      "file": "agent-graph/SKILL.md",
+      "line": 19,
+      "lines": [
+        19,
+        73
+      ]
+    },
+    {
+      "id": "skill:agent-graph->skill:phased-build:skill-skill",
+      "source": "skill:agent-graph",
+      "target": "skill:phased-build",
+      "kind": "skill-skill",
+      "file": "agent-graph/SKILL.md",
+      "line": 20,
+      "lines": [
+        20
+      ]
+    },
+    {
+      "id": "skill:agent-graph->skill:spec-writing:skill-skill",
+      "source": "skill:agent-graph",
+      "target": "skill:spec-writing",
+      "kind": "skill-skill",
+      "file": "agent-graph/SKILL.md",
+      "line": 22,
+      "lines": [
+        22
+      ]
+    },
+    {
+      "id": "skill:agent-graph->skill:unattended-build:skill-skill",
+      "source": "skill:agent-graph",
+      "target": "skill:unattended-build",
+      "kind": "skill-skill",
+      "file": "agent-graph/SKILL.md",
+      "line": 21,
+      "lines": [
+        21
+      ]
+    },
+    {
+      "id": "skill:agent-graph->agent:silent-failure-hunter:skill-agent",
+      "source": "skill:agent-graph",
+      "target": "agent:silent-failure-hunter",
+      "kind": "skill-agent",
+      "file": "agent-graph/SKILL.md",
+      "line": 72,
+      "lines": [
+        72
+      ]
+    },
+    {
+      "id": "skill:agent-graph->agent:ts-reviewer:skill-agent",
+      "source": "skill:agent-graph",
+      "target": "agent:ts-reviewer",
+      "kind": "skill-agent",
+      "file": "agent-graph/SKILL.md",
+      "line": 72,
+      "lines": [
+        72
+      ]
+    },
+    {
       "id": "skill:capture-lessons->skill:skill-creator:skill-skill",
       "source": "skill:capture-lessons",
       "target": "skill:skill-creator",
@@ -908,6 +1085,39 @@
       "lines": [
         10,
         80
+      ]
+    },
+    {
+      "id": "skill:experience-lines->skill:adversarial-review:skill-skill",
+      "source": "skill:experience-lines",
+      "target": "skill:adversarial-review",
+      "kind": "skill-skill",
+      "file": "experience-lines/SKILL.md",
+      "line": 75,
+      "lines": [
+        75
+      ]
+    },
+    {
+      "id": "skill:experience-lines->skill:site-cohesion:skill-skill",
+      "source": "skill:experience-lines",
+      "target": "skill:site-cohesion",
+      "kind": "skill-skill",
+      "file": "experience-lines/SKILL.md",
+      "line": 70,
+      "lines": [
+        70
+      ]
+    },
+    {
+      "id": "skill:experience-lines->skill:verify-before-done:skill-skill",
+      "source": "skill:experience-lines",
+      "target": "skill:verify-before-done",
+      "kind": "skill-skill",
+      "file": "experience-lines/SKILL.md",
+      "line": 71,
+      "lines": [
+        71
       ]
     },
     {
@@ -1011,14 +1221,25 @@
       ]
     },
     {
+      "id": "skill:model-routing->skill:agent-graph:skill-skill",
+      "source": "skill:model-routing",
+      "target": "skill:agent-graph",
+      "kind": "skill-skill",
+      "file": "model-routing/SKILL.md",
+      "line": 17,
+      "lines": [
+        17
+      ]
+    },
+    {
       "id": "skill:model-routing->skill:experiment-discipline:skill-skill",
       "source": "skill:model-routing",
       "target": "skill:experiment-discipline",
       "kind": "skill-skill",
       "file": "model-routing/SKILL.md",
-      "line": 46,
+      "line": 48,
       "lines": [
-        46
+        48
       ]
     },
     {
@@ -1038,9 +1259,9 @@
       "target": "skill:strategic-compact",
       "kind": "skill-skill",
       "file": "model-routing/SKILL.md",
-      "line": 33,
+      "line": 35,
       "lines": [
-        33
+        35
       ]
     },
     {
@@ -1049,9 +1270,9 @@
       "target": "skill:unattended-build",
       "kind": "skill-skill",
       "file": "model-routing/SKILL.md",
-      "line": 33,
+      "line": 35,
       "lines": [
-        33
+        35
       ]
     },
     {
@@ -1060,9 +1281,9 @@
       "target": "skill:visual-loop",
       "kind": "skill-skill",
       "file": "model-routing/SKILL.md",
-      "line": 40,
+      "line": 42,
       "lines": [
-        40
+        42
       ]
     },
     {
@@ -1071,9 +1292,9 @@
       "target": "agent:silent-failure-hunter",
       "kind": "skill-agent",
       "file": "model-routing/SKILL.md",
-      "line": 22,
+      "line": 24,
       "lines": [
-        22
+        24
       ]
     },
     {
@@ -1082,9 +1303,32 @@
       "target": "agent:ts-reviewer",
       "kind": "skill-agent",
       "file": "model-routing/SKILL.md",
-      "line": 22,
+      "line": 24,
       "lines": [
-        22
+        24
+      ]
+    },
+    {
+      "id": "skill:paper-corpus->skill:prod-data-change:skill-skill",
+      "source": "skill:paper-corpus",
+      "target": "skill:prod-data-change",
+      "kind": "skill-skill",
+      "file": "paper-corpus/SKILL.md",
+      "line": 23,
+      "lines": [
+        23,
+        100
+      ]
+    },
+    {
+      "id": "skill:paper-corpus->skill:query-to-corpus:skill-skill",
+      "source": "skill:paper-corpus",
+      "target": "skill:query-to-corpus",
+      "kind": "skill-skill",
+      "file": "paper-corpus/SKILL.md",
+      "line": 10,
+      "lines": [
+        10
       ]
     },
     {
@@ -1096,6 +1340,17 @@
       "line": 61,
       "lines": [
         61
+      ]
+    },
+    {
+      "id": "skill:phased-build->skill:agent-graph:skill-skill",
+      "source": "skill:phased-build",
+      "target": "skill:agent-graph",
+      "kind": "skill-skill",
+      "file": "phased-build/SKILL.md",
+      "line": 85,
+      "lines": [
+        85
       ]
     },
     {
@@ -1130,8 +1385,8 @@
       "lines": [
         55,
         65,
-        85,
-        93
+        87,
+        95
       ]
     },
     {
@@ -1311,14 +1566,80 @@
       ]
     },
     {
+      "id": "skill:pr-sweep->skill:ship-live:skill-skill",
+      "source": "skill:pr-sweep",
+      "target": "skill:ship-live",
+      "kind": "skill-skill",
+      "file": "pr-sweep/SKILL.md",
+      "line": 8,
+      "lines": [
+        8
+      ]
+    },
+    {
       "id": "skill:pr-sweep->skill:verify-before-done:skill-skill",
       "source": "skill:pr-sweep",
       "target": "skill:verify-before-done",
       "kind": "skill-skill",
       "file": "pr-sweep/SKILL.md",
+      "line": 55,
+      "lines": [
+        55
+      ]
+    },
+    {
+      "id": "skill:prod-data-change->skill:kazi-lab-snapshot:skill-skill",
+      "source": "skill:prod-data-change",
+      "target": "skill:kazi-lab-snapshot",
+      "kind": "skill-skill",
+      "file": "prod-data-change/SKILL.md",
       "line": 53,
       "lines": [
         53
+      ]
+    },
+    {
+      "id": "skill:prod-data-change->skill:owner-steps:skill-skill",
+      "source": "skill:prod-data-change",
+      "target": "skill:owner-steps",
+      "kind": "skill-skill",
+      "file": "prod-data-change/SKILL.md",
+      "line": 55,
+      "lines": [
+        55
+      ]
+    },
+    {
+      "id": "skill:prod-data-change->skill:ship-live:skill-skill",
+      "source": "skill:prod-data-change",
+      "target": "skill:ship-live",
+      "kind": "skill-skill",
+      "file": "prod-data-change/SKILL.md",
+      "line": 85,
+      "lines": [
+        85
+      ]
+    },
+    {
+      "id": "skill:project-status->skill:prod-data-change:skill-skill",
+      "source": "skill:project-status",
+      "target": "skill:prod-data-change",
+      "kind": "skill-skill",
+      "file": "project-status/SKILL.md",
+      "line": 24,
+      "lines": [
+        24
+      ]
+    },
+    {
+      "id": "skill:project-status->skill:ship-live:skill-skill",
+      "source": "skill:project-status",
+      "target": "skill:ship-live",
+      "kind": "skill-skill",
+      "file": "project-status/SKILL.md",
+      "line": 23,
+      "lines": [
+        23
       ]
     },
     {
@@ -1336,6 +1657,17 @@
       "id": "skill:query-to-corpus->skill:literature-review:skill-skill",
       "source": "skill:query-to-corpus",
       "target": "skill:literature-review",
+      "kind": "skill-skill",
+      "file": "query-to-corpus/SKILL.md",
+      "line": 19,
+      "lines": [
+        19
+      ]
+    },
+    {
+      "id": "skill:query-to-corpus->skill:paper-corpus:skill-skill",
+      "source": "skill:query-to-corpus",
+      "target": "skill:paper-corpus",
       "kind": "skill-skill",
       "file": "query-to-corpus/SKILL.md",
       "line": 19,
@@ -1435,14 +1767,59 @@
       ]
     },
     {
+      "id": "skill:repo-cleanup->skill:prod-data-change:skill-skill",
+      "source": "skill:repo-cleanup",
+      "target": "skill:prod-data-change",
+      "kind": "skill-skill",
+      "file": "repo-cleanup/SKILL.md",
+      "line": 19,
+      "lines": [
+        19
+      ]
+    },
+    {
+      "id": "skill:repo-cleanup->skill:screenshot-proof:skill-skill",
+      "source": "skill:repo-cleanup",
+      "target": "skill:screenshot-proof",
+      "kind": "skill-skill",
+      "file": "repo-cleanup/SKILL.md",
+      "line": 29,
+      "lines": [
+        29
+      ]
+    },
+    {
+      "id": "skill:repo-cleanup->skill:verify-before-done:skill-skill",
+      "source": "skill:repo-cleanup",
+      "target": "skill:verify-before-done",
+      "kind": "skill-skill",
+      "file": "repo-cleanup/SKILL.md",
+      "line": 27,
+      "lines": [
+        27
+      ]
+    },
+    {
+      "id": "skill:run-it-here->skill:screenshot-proof:skill-skill",
+      "source": "skill:run-it-here",
+      "target": "skill:screenshot-proof",
+      "kind": "skill-skill",
+      "file": "run-it-here/SKILL.md",
+      "line": 51,
+      "lines": [
+        51,
+        61
+      ]
+    },
+    {
       "id": "skill:scholar-evaluation->skill:adversarial-review:skill-skill",
       "source": "skill:scholar-evaluation",
       "target": "skill:adversarial-review",
       "kind": "skill-skill",
       "file": "scholar-evaluation/SKILL.md",
-      "line": 87,
+      "line": 97,
       "lines": [
-        87
+        97
       ]
     },
     {
@@ -1451,9 +1828,33 @@
       "target": "skill:literature-review",
       "kind": "skill-skill",
       "file": "scholar-evaluation/SKILL.md",
-      "line": 38,
+      "line": 48,
       "lines": [
-        38
+        48
+      ]
+    },
+    {
+      "id": "skill:scholar-evaluation->skill:review-paper:skill-skill",
+      "source": "skill:scholar-evaluation",
+      "target": "skill:review-paper",
+      "kind": "skill-skill",
+      "file": "scholar-evaluation/SKILL.md",
+      "line": 17,
+      "lines": [
+        17,
+        20,
+        39
+      ]
+    },
+    {
+      "id": "skill:scholar-evaluation->skill:review-proposal:skill-skill",
+      "source": "skill:scholar-evaluation",
+      "target": "skill:review-proposal",
+      "kind": "skill-skill",
+      "file": "scholar-evaluation/SKILL.md",
+      "line": 18,
+      "lines": [
+        18
       ]
     },
     {
@@ -1509,6 +1910,63 @@
       "line": 647,
       "lines": [
         647
+      ]
+    },
+    {
+      "id": "skill:ship-live->skill:owner-steps:skill-skill",
+      "source": "skill:ship-live",
+      "target": "skill:owner-steps",
+      "kind": "skill-skill",
+      "file": "ship-live/SKILL.md",
+      "line": 34,
+      "lines": [
+        34
+      ]
+    },
+    {
+      "id": "skill:ship-live->skill:prod-data-change:skill-skill",
+      "source": "skill:ship-live",
+      "target": "skill:prod-data-change",
+      "kind": "skill-skill",
+      "file": "ship-live/SKILL.md",
+      "line": 22,
+      "lines": [
+        22,
+        31,
+        58
+      ]
+    },
+    {
+      "id": "skill:ship-live->skill:screenshot-proof:skill-skill",
+      "source": "skill:ship-live",
+      "target": "skill:screenshot-proof",
+      "kind": "skill-skill",
+      "file": "ship-live/SKILL.md",
+      "line": 91,
+      "lines": [
+        91
+      ]
+    },
+    {
+      "id": "skill:ship-live->skill:site-cohesion:skill-skill",
+      "source": "skill:ship-live",
+      "target": "skill:site-cohesion",
+      "kind": "skill-skill",
+      "file": "ship-live/SKILL.md",
+      "line": 94,
+      "lines": [
+        94
+      ]
+    },
+    {
+      "id": "skill:ship-live->skill:verify-before-done:skill-skill",
+      "source": "skill:ship-live",
+      "target": "skill:verify-before-done",
+      "kind": "skill-skill",
+      "file": "ship-live/SKILL.md",
+      "line": 27,
+      "lines": [
+        27
       ]
     },
     {
@@ -1755,14 +2213,47 @@
       ]
     },
     {
+      "id": "skill:verify-before-done->skill:run-it-here:skill-skill",
+      "source": "skill:verify-before-done",
+      "target": "skill:run-it-here",
+      "kind": "skill-skill",
+      "file": "verify-before-done/SKILL.md",
+      "line": 33,
+      "lines": [
+        33
+      ]
+    },
+    {
+      "id": "skill:verify-before-done->skill:screenshot-proof:skill-skill",
+      "source": "skill:verify-before-done",
+      "target": "skill:screenshot-proof",
+      "kind": "skill-skill",
+      "file": "verify-before-done/SKILL.md",
+      "line": 33,
+      "lines": [
+        33
+      ]
+    },
+    {
+      "id": "skill:verify-before-done->skill:ship-live:skill-skill",
+      "source": "skill:verify-before-done",
+      "target": "skill:ship-live",
+      "kind": "skill-skill",
+      "file": "verify-before-done/SKILL.md",
+      "line": 74,
+      "lines": [
+        74
+      ]
+    },
+    {
       "id": "skill:verify-before-done->hook:block-no-verify:skill-hook",
       "source": "skill:verify-before-done",
       "target": "hook:block-no-verify",
       "kind": "skill-hook",
       "file": "verify-before-done/SKILL.md",
-      "line": 36,
+      "line": 37,
       "lines": [
-        36
+        37
       ]
     },
     {
@@ -1771,9 +2262,9 @@
       "target": "hook:config-protection",
       "kind": "skill-hook",
       "file": "verify-before-done/SKILL.md",
-      "line": 36,
+      "line": 37,
       "lines": [
-        36
+        37
       ]
     },
     {
