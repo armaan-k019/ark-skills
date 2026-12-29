@@ -4,9 +4,11 @@
       "id": "build-discipline",
       "label": "Build discipline",
       "members": [
+        "agent-graph",
         "check-audit",
         "model-routing",
         "phased-build",
+        "repo-cleanup",
         "spec-writing",
         "strategic-compact",
         "unattended-build",
@@ -31,6 +33,7 @@
         "experiment-discipline",
         "feature-teardown",
         "literature-review",
+        "paper-corpus",
         "query-to-corpus",
         "relevance-profile",
         "scholar-evaluation"
@@ -58,9 +61,15 @@
       "id": "site-work",
       "label": "Site work",
       "members": [
+        "experience-lines",
         "kazi-lab-snapshot",
+        "owner-steps",
         "pr-sweep",
+        "prod-data-change",
+        "project-status",
+        "run-it-here",
         "screenshot-proof",
+        "ship-live",
         "site-cohesion",
         "themed-rename"
       ]

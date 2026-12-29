@@ -11,9 +11,27 @@ Personal Claude Code skills library. Reusable instructions that shape how Claude
 - **ponytail**: Enforces a lazy-senior-dev discipline: climb a laziness ladder (YAGNI, reuse, stdlib, native, existing dependency, one-liner, minimum code) before writing anything new. The full six-skill suite (`ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`) is vendored in this repo, but only the core `ponytail` skill is installed below; the other five are available under `ponytail/skills/` if you want to symlink them yourself. Vendored from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail), MIT, credit in `ponytail/LICENSE`.
 - **scroll-world**: Builds an immersive scroll-scrubbed landing page where a pre-rendered camera flies through a sequence of AI-generated scenes with no cuts, using Higgsfield for stills and Monid or Higgsfield for the video chain. Interviews the user for topic, story beats, and brand kit, then wires a portable, framework-agnostic scroll-scrub engine. Vendored from [oso95/scroll-world](https://github.com/oso95/scroll-world) at commit `71cc36d3`, MIT, credit in `scroll-world/LICENSE`. Vetted with `vet-third-party` on 2026-09-24: 0 HIGH findings, 9 MEDIUM (all expected network calls to its own documented services), verdict install. One line differs from upstream: the Step 8 QA bullet that hands off to `verify-before-done` and `impeccable` (added in PR #6); reapply it after re-syncing from upstream.
 - **research-eval** (`review-paper`, `review-proposal`): Two research review skills by [Akhil Nampally](https://github.com/AkhilNam). `review-paper` gives a simulated peer review of a paper draft for a named conference, workshop, or journal: a recommendation, reviewer comments, confidence, and prioritized revisions grounded in the venue's criteria. `review-proposal` researches related work for a research idea or proposal, checks novelty and overlap against the closest prior work, and recommends a defensible contribution and the smallest decisive study. Vendored from [AkhilNam/research-eval](https://github.com/AkhilNam/research-eval) at commit `bc74c235` with the author's permission (the upstream repo has no license file), credit and details in `research-eval/NOTICE.md`. Vetted with `vet-third-party` on 2026-10-27: 0 HIGH, 0 MEDIUM findings.
-- **verify-before-done**: Runs the project's own build, typecheck, lint, and tests, reviews the diff against the task, and reports each check as PASS, FAIL, or NOT RUN. Never reports a check it did not run. Adapted from ECC's `verification-loop`.
+- **verify-before-done**: Runs the project's own build, typecheck, lint, and tests, uses the changed part once, reviews the diff against the request, and reports each check as PASS, FAIL, or NOT RUN. Never reports a check it did not run. Hands over to `ship-live` when the project has a deployed site. Adapted from ECC's `verification-loop`.
 - **strategic-compact**: When to `/compact`, `/clear`, or start a fresh session, plus a `progress.md` handoff format so state lives on disk, not in the conversation. Adapted from ECC's `strategic-compact`.
 - **unattended-build**: The autonomy contract for one coding session running many phases with no human check-in. Only work whose acceptance criteria are runnable commands runs unattended; taste-based work (visual design, copy, layout) gets short human-in-the-loop rounds instead. It writes decide-yourself and stop-and-ask lists to `STANDING-DECISIONS.md`, keeps a resumable `PROGRESS.md`, reports only observed values, and has its diff independently reviewed at each phase boundary. Written from one real build and one failed attempt, not adapted from a third party.
+
+- **spec-writing**: Writes or checks the SPEC a multi-phase run builds against: numbered phases, acceptance criteria as commands that fail until the work is done, decide-yourself and stop-and-ask lists, and which criteria are taste.
+- **visual-loop**: Runs taste work (layout, type, color) as short rounds: the human looks and decides, the session builds only that, and each decision becomes a check.
+- **model-routing**: Which model a subagent runs on, when to start a fresh session, and whether an eval is worth its cost, from token counts measured on this machine.
+
+### Everyday workflow skills
+
+Written in December 2026 from the requests that repeated across Armaan's Claude Code transcripts, not adapted from a third party. Their scripts are tested; the skills themselves have not been evaluated against a no-skill baseline.
+
+- **ship-live**: One finished PR to a checked live page: report, merge on Armaan's word, migrations in the right order, wait for that commit's deploy, load the pages, give the link. `scripts/check-live.sh` checks status codes and page text.
+- **project-status**: Done, broken, only you can do, next step, for one project or all. `scripts/status.sh` collects the facts from every repo in `~/dev` without changing anything.
+- **run-it-here**: Runs the right branch on the Mac, works around busy ports, and gives the address and what to try, including on a phone.
+- **owner-steps**: For keys, logins, DNS, and installs: does everything else first, then gives one exact step at a time and checks each.
+- **prod-data-change**: Confirms the database, previews, backs up, asks, changes, and checks. `scripts/migration-status.mjs` lists waiting Drizzle migrations and marks every statement that is not plainly an addition, read only.
+- **paper-corpus**: An abstract to about 20 papers that relate to it, using Corvid's free steps, with off-topic seeds and bot-check pages removed. `scripts/ranked-papers.mjs` writes the ranked list from a stored plan, read only.
+- **experience-lines**: Site lines and résumé bullets from facts checked in the repo, in Armaan's one-line style.
+- **repo-cleanup**: Reads a whole project, removes what nothing uses, proves the build and pages are the same, and lists what it was unsure about.
+- **agent-graph**: Designs a graph of agents (roles, models, inputs, outputs, handoffs), checks it with `scripts/graph.py`, draws it in Mermaid, and runs it with Claude Code subagents.
 
 ### armaankazi.com workflow skills
 
@@ -29,7 +47,7 @@ Written in November 2026 from the patterns that repeated across the armaankazi.c
 - **phased-build**: Runs a coding task as gated phases (intake, research, plan, implement, review, verify, commit). Each phase writes one file the next phase reads; the user approves the plan and the commit. Covers add, change, fix, and refactor operations, subagent delegation, and parallel worktrees.
 - **adversarial-review**: Independent reviewers for high-stakes output. Dual review (two fresh reviewers must both pass, max 3 rounds) or a generator-evaluator loop with a scored rubric and plateau stop. Includes pass@k vs pass^k.
 - **literature-review**: Logged, reproducible literature search with verified citations, including architecture and computational design sources (CumInCAD, EDRA). Unverifiable citations are dropped, not softened.
-- **scholar-evaluation**: Rubric review of papers, abstracts, and proposals, with claim-by-claim citation checks and a pre-submission mode.
+- **scholar-evaluation**: Finds the weak spots in a draft and orders the fixes, with claim-by-claim citation checks. For a named venue's accept or reject verdict use `review-paper`; for whether an idea is new use `review-proposal`.
 - **experiment-discipline**: Experiment cards, reproducibility (SHA, config, seeds, hardware), benchmarking method (correctness first, warm-up, repeats, median and spread, input scaling), and an experiment ledger.
 - **capture-lessons**: Extracts transferable lessons after failures into `LESSONS.md`, merges duplicates by root cause, and proposes promoting repeated lessons into CLAUDE.md rules, hooks, or skills.
 - **decision-records**: Short decision records in `docs/decisions/` (context, decision, alternatives, consequences), written only with approval.
@@ -101,60 +119,23 @@ Clone the repo:
 git clone https://github.com/armaan-k019/ark-skills.git ~/dev/ark-skills
 ```
 
-Symlink individual skills into Claude Code's skills directory:
+Link every skill and agent into Claude Code:
 
 ```sh
-mkdir -p ~/.claude/skills
-ln -s ~/dev/ark-skills/skill-creator ~/.claude/skills/skill-creator
-ln -s ~/dev/ark-skills/recruiter-demo-writer ~/.claude/skills/recruiter-demo-writer
-ln -s ~/dev/ark-skills/impeccable ~/.claude/skills/impeccable
-ln -s ~/dev/ark-skills/relevance-profile ~/.claude/skills/relevance-profile
-ln -s ~/dev/ark-skills/honest-refusal ~/.claude/skills/honest-refusal
-ln -s ~/dev/ark-skills/query-to-corpus ~/.claude/skills/query-to-corpus
-ln -s ~/dev/ark-skills/ponytail/skills/ponytail ~/.claude/skills/ponytail
-ln -s ~/dev/ark-skills/scroll-world ~/.claude/skills/scroll-world
-ln -s ~/dev/ark-skills/research-eval/skills/review-paper ~/.claude/skills/review-paper
-ln -s ~/dev/ark-skills/research-eval/skills/review-proposal ~/.claude/skills/review-proposal
-ln -s ~/dev/ark-skills/verify-before-done ~/.claude/skills/verify-before-done
-ln -s ~/dev/ark-skills/strategic-compact ~/.claude/skills/strategic-compact
-ln -s ~/dev/ark-skills/unattended-build ~/.claude/skills/unattended-build
-ln -s ~/dev/ark-skills/phased-build ~/.claude/skills/phased-build
-ln -s ~/dev/ark-skills/adversarial-review ~/.claude/skills/adversarial-review
-ln -s ~/dev/ark-skills/literature-review ~/.claude/skills/literature-review
-ln -s ~/dev/ark-skills/scholar-evaluation ~/.claude/skills/scholar-evaluation
-ln -s ~/dev/ark-skills/experiment-discipline ~/.claude/skills/experiment-discipline
-ln -s ~/dev/ark-skills/capture-lessons ~/.claude/skills/capture-lessons
-ln -s ~/dev/ark-skills/decision-records ~/.claude/skills/decision-records
-ln -s ~/dev/ark-skills/skill-audit ~/.claude/skills/skill-audit
-ln -s ~/dev/ark-skills/vet-third-party ~/.claude/skills/vet-third-party
-ln -s ~/dev/ark-skills/screenshot-proof ~/.claude/skills/screenshot-proof
-ln -s ~/dev/ark-skills/site-cohesion ~/.claude/skills/site-cohesion
-ln -s ~/dev/ark-skills/kazi-lab-snapshot ~/.claude/skills/kazi-lab-snapshot
-ln -s ~/dev/ark-skills/pr-sweep ~/.claude/skills/pr-sweep
-ln -s ~/dev/ark-skills/explain-ladder ~/.claude/skills/explain-ladder
-ln -s ~/dev/ark-skills/gpu-pod-rebuild ~/.claude/skills/gpu-pod-rebuild
-ln -s ~/dev/ark-skills/themed-rename ~/.claude/skills/themed-rename
+~/dev/ark-skills/install.sh           # adds what is missing, never replaces anything
+~/dev/ark-skills/install.sh --check   # only says what is missing
 ```
 
-Symlink the subagents:
-
-```sh
-mkdir -p ~/.claude/agents
-ln -s ~/dev/ark-skills/agents/silent-failure-hunter.md ~/.claude/agents/silent-failure-hunter.md
-ln -s ~/dev/ark-skills/agents/ts-reviewer.md ~/.claude/agents/ts-reviewer.md
-```
+Run it again after pulling a new skill. It leaves out the five ponytail add-ons; to use one, link it yourself, for example `ln -s ~/dev/ark-skills/ponytail/skills/ponytail-audit ~/.claude/skills/ponytail-audit`.
 
 Enable the hooks by merging the `hooks` block from `hooks/settings.example.json` into `~/.claude/settings.json` (all projects) or a project's `.claude/settings.json` (one project). Merge by hand if you already have a `hooks` key; do not overwrite it. To exempt vendored code from the em dash hook, export `ARK_EM_DASH_ALLOW_PATHS` (colon-separated path substrings, e.g. `/skill-creator/:/node_modules/`) in your shell profile before launching Claude Code.
 
-Symlinks (not copies) let updates in this repo propagate everywhere without duplicating files.
-
-Verify installation:
+The links point at this checkout, so what Claude Code sees is whatever branch it is on. Keep `~/dev/ark-skills` on `main`, pull after each merge, and work on branches in a worktree:
 
 ```sh
-ls -la ~/.claude/skills/
+git -C ~/dev/ark-skills pull --ff-only && ~/dev/ark-skills/install.sh
+git -C ~/dev/ark-skills worktree add ../ark-skills-<topic> -b feat/<topic> origin/main
 ```
-
-Each entry should show as a symlink pointing to `~/dev/ark-skills/`.
 
 ## Structure
 
@@ -216,6 +197,19 @@ ark-skills/
 │   └── SKILL.md
 ├── gpu-pod-rebuild/, themed-rename/
 │   └── SKILL.md
+├── ship-live/
+│   └── SKILL.md, scripts/check-live.sh
+├── project-status/
+│   └── SKILL.md, scripts/status.sh
+├── prod-data-change/
+│   └── SKILL.md, scripts/migration-status.mjs, scripts/migration-status.test.mjs
+├── paper-corpus/
+│   └── SKILL.md, scripts/ranked-papers.mjs, scripts/ranked-papers.test.mjs
+├── agent-graph/
+│   └── SKILL.md, examples/feature.json, scripts/graph.py, scripts/test_graph.py
+├── run-it-here/, owner-steps/, experience-lines/, repo-cleanup/,
+│   spec-writing/, visual-loop/, model-routing/
+│   └── SKILL.md
 ├── contexts/
 │   └── dev.md, review.md, research.md
 ├── agents/
@@ -228,6 +222,7 @@ ark-skills/
 ├── licenses/
 │   ├── ECC-LICENSE
 │   └── REA-LICENSES
+├── install.sh
 └── README.md
 ```
 
@@ -237,7 +232,8 @@ Use skill-creator inside a Claude Code session:
 
 1. Ask Claude Code to invoke `/skill-creator` to build a new skill.
 2. It runs an interview, drafts the SKILL.md, tests it against real prompts, and saves the file.
-3. Commit and push to keep the skill in this repo.
+3. Add its name to a family in `viz/scripts/families.json` and run `python3 viz/scripts/build_graph.py`.
+4. Commit and push to keep the skill in this repo. After it merges, pull and run `install.sh`.
 
 ## License
 
