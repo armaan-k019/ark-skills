@@ -32,6 +32,7 @@ Written from the kazi_lab and my-portfolio deploy threads of November and Decemb
    ```
    It reads only, exits 3 when something is waiting, and marks every statement that is not plainly an addition. my-portfolio keeps hand-run SQL in `supabase/migrations/`, which nothing tracks: if the PR adds a file there, ask whether it has been run.
 4. Look for anything new the live site needs: an env var the diff reads (`git diff origin/main... | grep -o 'process\.env\.[A-Z0-9_]*' | sort -u`, then `vercel env ls` in a linked folder), a `maxDuration` above the plan's limit (300 seconds on Hobby when this was written), a new domain or key. A missing one goes to `owner-steps` before the merge, not after.
+5. If the PR adds or upgrades a package that server code loads, check that it loads on the host, not only on the Mac. On 2026-12-28 two packages passed every local check and then answered 500 on every live route that imported them: one reached an ES module through `require()`, the other needed a native module the host's bundle leaves out. `NODE_OPTIONS=--no-experimental-require-module` on the built app reproduces the first. Load a heavy or native package inside the function that uses it, so a failure stays in that one request.
 
 ## Step 2: Report, then wait
 
@@ -88,7 +89,8 @@ Check the address people use, not only the `.vercel.app` one:
 - Write a path with a query as `"/x?tab=lab=200"`: the last `=` starts the expected code.
 - Put text from the change in at least one check. A 200 can be the old page from a cache or an error shown politely.
 - Include one page the change did not touch, and one that must stay locked if the site has a gate.
-- For anything visible, open the page and look, or run `screenshot-proof` against the live address.
+- For anything visible, run `screenshot-proof` against the live address. It takes desktop and phone, and both count: look at each.
+- If server code or its packages changed, call each API route that imports them. An empty request that gets its normal 400 proves the route loads; a page that answers 200 does not.
 - If the change calls a model or writes data, make one real call when it is free or nearly so. Otherwise say it was not tested.
 
 If the checks pass but Armaan does not see it, ask for the exact address and find what feeds that page (`site-cohesion` has the map) before touching the deploy.

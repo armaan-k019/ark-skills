@@ -7,7 +7,7 @@ description: Audit a repository's existing tests, checks, and CI for checks that
 
 Adapted from morluto/rea's `rea-ci-tests-audit` skill (MIT, credit and license text in `licenses/REA-LICENSES`). Changes: the REA-specific parts (Turbo, Vitest lanes, provider fixtures, release rules) are gone, `scripts/scan_checks.py` is new, and every suspicion has to be settled by a mutant, which is Armaan's standing rule for new checks applied to old ones.
 
-`spec-writing` makes sure a new acceptance command fails before the work. `verify-before-done` runs the checks. Neither asks whether the checks already in a repo can fail at all. A suite that stays green when the code is broken is worse than no suite, because it is trusted.
+`spec-writing` makes sure a new acceptance command fails before the work. `verify-before-done` runs the checks. Neither asks whether the checks already in a repo can fail at all. `offline-tests` covers a different fault: a suite that calls real services. A suite that stays green when the code is broken is worse than no suite, because it is trusted.
 
 ## Hard rules
 
