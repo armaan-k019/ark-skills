@@ -14,63 +14,63 @@
       "label": "Review and honesty",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 20
+      "line": 23
     },
     {
       "id": "research",
       "label": "Research",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 30
+      "line": 33
     },
     {
       "id": "skill-management",
       "label": "Skill management",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 43
+      "line": 46
     },
     {
       "id": "domain",
       "label": "Domain",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 52
+      "line": 55
     },
     {
       "id": "site-work",
       "label": "Site work",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 61
+      "line": 64
     },
     {
       "id": "learning",
       "label": "Learning",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 78
+      "line": 81
     },
     {
       "id": "vendored",
       "label": "Vendored",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 85
+      "line": 88
     },
     {
       "id": "agents",
       "label": "Agents",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 100
+      "line": 103
     },
     {
       "id": "hooks",
       "label": "Hooks",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 108
+      "line": 111
     }
   ],
   "nodes": [
@@ -321,6 +321,17 @@
       "vendored": false
     },
     {
+      "id": "skill:offline-tests",
+      "kind": "skill",
+      "name": "offline-tests",
+      "path": "offline-tests/SKILL.md",
+      "lines": 67,
+      "description": "Prove a test suite never touches a real service, by running it with the network blocked, then fix the tests that needed it. Use before running an unfamiliar suite that has API clients, keys, or a database in it, when a test is slow or flaky for no clear reason, after a test hit a live API, or when asked \"do the tests hit the network?\", \"mock the API in tests\", or \"why does this fail offline?\".",
+      "eval_status": "unmeasured",
+      "family": "build-discipline",
+      "vendored": false
+    },
+    {
       "id": "skill:owner-steps",
       "kind": "skill",
       "name": "owner-steps",
@@ -507,8 +518,19 @@
       "kind": "skill",
       "name": "repo-cleanup",
       "path": "repo-cleanup/SKILL.md",
-      "lines": 96,
+      "lines": 97,
       "description": "Go through a whole project, remove what it no longer needs, and prove nothing broke. Reads every file, takes a baseline, checks each removal against the ways a file can be used without being imported, commits in small groups, and lists what it was unsure about instead of deleting it. Use when asked to \"clean up the repo\", \"go through all my files and remove what's unneeded\", \"delete dead code\", \"remove unused files or packages\", or \"this project is a mess\". For one change's leftovers use simplify; for over-engineered code that is still used, use ponytail.",
+      "eval_status": "unmeasured",
+      "family": "build-discipline",
+      "vendored": false
+    },
+    {
+      "id": "skill:repo-tuneup",
+      "kind": "skill",
+      "name": "repo-tuneup",
+      "path": "repo-tuneup/SKILL.md",
+      "lines": 95,
+      "description": "Improve a working repo without changing what it produces, by finding and fixing real bugs, making the slow parts measurably faster, and proving the output is identical, all in one PR that waits for approval. Works on one repo or a batch. Use when asked to \"optimize my repos\", \"make this faster\", \"find bugs and clean it up\", \"tune up this project\", or \"go through all my projects and improve them\". For only removing unused files use repo-cleanup; for an algorithm benchmark or paper numbers use experiment-discipline.",
       "eval_status": "unmeasured",
       "family": "build-discipline",
       "vendored": false
@@ -596,7 +618,7 @@
       "kind": "skill",
       "name": "ship-live",
       "path": "ship-live/SKILL.md",
-      "lines": 115,
+      "lines": 117,
       "description": "Take one finished change from an open PR to checked on the live site. Runs the checks, says what merging will do, merges only on Armaan's word, applies waiting database migrations in the right order, waits for the deploy, tests the live pages, and ends with the link. Use when asked to \"merge\", \"ship it\", \"push it live\", \"push merge test\", \"deploy this\", \"is it live?\", \"can you check the deployed version?\", or \"why can't I see the change on my website?\", and after verify-before-done says DONE on work that has a deployed site. For clearing several PRs at once use pr-sweep.",
       "eval_status": "unmeasured",
       "family": "site-work",
@@ -646,6 +668,17 @@
       "eval_status": "unmeasured",
       "family": "skill-management",
       "vendored": true
+    },
+    {
+      "id": "skill:solo-repo-check",
+      "kind": "skill",
+      "name": "solo-repo-check",
+      "path": "solo-repo-check/SKILL.md",
+      "lines": 44,
+      "description": "Check that a GitHub repo belongs to Armaan alone (no collaborators, pending invitations, or other people's commits or pull requests) before changing anything in it. Read only, one script, fails safe when it cannot tell. Use before cleaning up, optimizing, or opening PRs across several repos, before working in a repo this session has not touched, and when asked \"is this repo only mine?\", \"who else works on this?\", or \"only touch my own repos\".",
+      "eval_status": "unmeasured",
+      "family": "build-discipline",
+      "vendored": false
     },
     {
       "id": "skill:spec-writing",
@@ -1065,6 +1098,17 @@
       ]
     },
     {
+      "id": "skill:check-audit->skill:offline-tests:skill-skill",
+      "source": "skill:check-audit",
+      "target": "skill:offline-tests",
+      "kind": "skill-skill",
+      "file": "check-audit/SKILL.md",
+      "line": 10,
+      "lines": [
+        10
+      ]
+    },
+    {
       "id": "skill:check-audit->skill:spec-writing:skill-skill",
       "source": "skill:check-audit",
       "target": "skill:spec-writing",
@@ -1306,6 +1350,17 @@
       "line": 24,
       "lines": [
         24
+      ]
+    },
+    {
+      "id": "skill:offline-tests->skill:check-audit:skill-skill",
+      "source": "skill:offline-tests",
+      "target": "skill:check-audit",
+      "kind": "skill-skill",
+      "file": "offline-tests/SKILL.md",
+      "line": 12,
+      "lines": [
+        12
       ]
     },
     {
@@ -1772,6 +1827,17 @@
       "target": "skill:prod-data-change",
       "kind": "skill-skill",
       "file": "repo-cleanup/SKILL.md",
+      "line": 20,
+      "lines": [
+        20
+      ]
+    },
+    {
+      "id": "skill:repo-cleanup->skill:repo-tuneup:skill-skill",
+      "source": "skill:repo-cleanup",
+      "target": "skill:repo-tuneup",
+      "kind": "skill-skill",
+      "file": "repo-cleanup/SKILL.md",
       "line": 19,
       "lines": [
         19
@@ -1783,9 +1849,20 @@
       "target": "skill:screenshot-proof",
       "kind": "skill-skill",
       "file": "repo-cleanup/SKILL.md",
-      "line": 29,
+      "line": 30,
       "lines": [
-        29
+        30
+      ]
+    },
+    {
+      "id": "skill:repo-cleanup->skill:solo-repo-check:skill-skill",
+      "source": "skill:repo-cleanup",
+      "target": "skill:solo-repo-check",
+      "kind": "skill-skill",
+      "file": "repo-cleanup/SKILL.md",
+      "line": 14,
+      "lines": [
+        14
       ]
     },
     {
@@ -1794,9 +1871,87 @@
       "target": "skill:verify-before-done",
       "kind": "skill-skill",
       "file": "repo-cleanup/SKILL.md",
-      "line": 27,
+      "line": 28,
       "lines": [
-        27
+        28
+      ]
+    },
+    {
+      "id": "skill:repo-tuneup->skill:check-audit:skill-skill",
+      "source": "skill:repo-tuneup",
+      "target": "skill:check-audit",
+      "kind": "skill-skill",
+      "file": "repo-tuneup/SKILL.md",
+      "line": 35,
+      "lines": [
+        35
+      ]
+    },
+    {
+      "id": "skill:repo-tuneup->skill:experiment-discipline:skill-skill",
+      "source": "skill:repo-tuneup",
+      "target": "skill:experiment-discipline",
+      "kind": "skill-skill",
+      "file": "repo-tuneup/SKILL.md",
+      "line": 55,
+      "lines": [
+        55
+      ]
+    },
+    {
+      "id": "skill:repo-tuneup->skill:offline-tests:skill-skill",
+      "source": "skill:repo-tuneup",
+      "target": "skill:offline-tests",
+      "kind": "skill-skill",
+      "file": "repo-tuneup/SKILL.md",
+      "line": 18,
+      "lines": [
+        18
+      ]
+    },
+    {
+      "id": "skill:repo-tuneup->skill:pr-sweep:skill-skill",
+      "source": "skill:repo-tuneup",
+      "target": "skill:pr-sweep",
+      "kind": "skill-skill",
+      "file": "repo-tuneup/SKILL.md",
+      "line": 87,
+      "lines": [
+        87
+      ]
+    },
+    {
+      "id": "skill:repo-tuneup->skill:ship-live:skill-skill",
+      "source": "skill:repo-tuneup",
+      "target": "skill:ship-live",
+      "kind": "skill-skill",
+      "file": "repo-tuneup/SKILL.md",
+      "line": 87,
+      "lines": [
+        87
+      ]
+    },
+    {
+      "id": "skill:repo-tuneup->skill:solo-repo-check:skill-skill",
+      "source": "skill:repo-tuneup",
+      "target": "skill:solo-repo-check",
+      "kind": "skill-skill",
+      "file": "repo-tuneup/SKILL.md",
+      "line": 14,
+      "lines": [
+        14,
+        85
+      ]
+    },
+    {
+      "id": "skill:repo-tuneup->skill:verify-before-done:skill-skill",
+      "source": "skill:repo-tuneup",
+      "target": "skill:verify-before-done",
+      "kind": "skill-skill",
+      "file": "repo-tuneup/SKILL.md",
+      "line": 24,
+      "lines": [
+        24
       ]
     },
     {
@@ -1933,7 +2088,7 @@
       "lines": [
         22,
         31,
-        58
+        59
       ]
     },
     {
@@ -1942,9 +2097,9 @@
       "target": "skill:screenshot-proof",
       "kind": "skill-skill",
       "file": "ship-live/SKILL.md",
-      "line": 91,
+      "line": 92,
       "lines": [
-        91
+        92
       ]
     },
     {
@@ -1953,9 +2108,9 @@
       "target": "skill:site-cohesion",
       "kind": "skill-skill",
       "file": "ship-live/SKILL.md",
-      "line": 94,
+      "line": 96,
       "lines": [
-        94
+        96
       ]
     },
     {

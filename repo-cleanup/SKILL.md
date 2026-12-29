@@ -11,11 +11,12 @@ Written from my-portfolio's own rules and cleanup branches and kazi_lab's struct
 
 ## Hard rules
 
+- Run `solo-repo-check` first. If the repo is not his alone, stop at the list and change nothing.
 - Work on a branch in a new worktree from `origin/main`. Never in a checkout with someone's uncommitted work.
 - Only delete what git can bring back. **An untracked or ignored file has no second copy**: list it, never delete it. That includes `.env*`, data folders, and stray PDFs.
 - When unsure, keep it and list it.
 - The repo's own CLAUDE.md wins. my-portfolio asks for a yes before tracked content is deleted, and kazi_lab wants a person to review changes before a commit. Step 4 ends with that yes.
-- Cleanup changes no behavior and adds no features. A bug found on the way goes in the report.
+- Cleanup changes no behavior and adds no features. A bug found on the way goes in the report, or to `repo-tuneup` if he asked for fixes and speed.
 - No database rows, no branches, no deployments. Those are separate requests (`prod-data-change`).
 
 ## Step 1: Know what the project is
