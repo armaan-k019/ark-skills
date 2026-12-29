@@ -1,6 +1,6 @@
 ---
 name: scholar-evaluation
-description: Evaluate a paper, abstract, proposal, thesis chapter, or literature review against a repeatable rubric, including checking whether each claim is supported by what its citation actually says. Use for pre-submission review of your own drafts (conference papers, abstracts, fellowship statements), reviewing others' papers, comparing papers, or requests like "review my paper", "is this ready to submit", or "how strong is this study".
+description: Find the specific weak spots in a piece of scholarly writing and fix them in order, by scoring it against a rubric and opening each cited source to check that it says what the text claims. Use for improving your own draft (abstract, thesis chapter, fellowship statement, literature review, or paper), checking citations and claims, comparing several papers, or requests like "check my citations", "what's weak in this draft", or "how strong is this study". Not for an accept or reject verdict from a named venue (review-paper) or for judging whether an idea is new (review-proposal).
 ---
 
 # Scholar Evaluation
@@ -8,6 +8,16 @@ description: Evaluate a paper, abstract, proposal, thesis chapter, or literature
 A score is not feedback. The output of this skill is a list of specific, located problems ranked by how much they threaten the work, with the scores as a summary.
 
 Adapted from the `scholar-evaluation` skill distributed in ECC (MIT, see `licenses/ECC-LICENSE`), with a self-review mode and design-research methods added.
+
+## Which review skill
+
+| The question | Use |
+|---|---|
+| What is weak here, do my citations hold up, what do I fix first? | this skill |
+| Would this venue accept it? What would its reviewers say? | `review-paper` |
+| Is this idea new, and what study would prove it? | `review-proposal` |
+
+"Review my paper" with a venue named goes to `review-paper`. Without one, start here. Before a deadline use both, in this order: this skill until the claims hold, then `review-paper` on the fixed draft. Do not run both on the same draft at once, since the two sets of scores use different scales.
 
 ## Rules
 
@@ -26,7 +36,7 @@ Scope:
 - **Comprehensive:** all rubric dimensions.
 - **Targeted:** one or two dimensions (for example, only methods or only citations).
 - **Comparative:** several works against the same rubric.
-- **Pre-submission:** comprehensive, plus the venue's own call for papers and review criteria, and its formatting and length rules.
+- **Pre-submission:** comprehensive, plus the venue's formatting and length rules. Its review criteria and the verdict belong to `review-paper`.
 
 ## 2. Read in this order
 

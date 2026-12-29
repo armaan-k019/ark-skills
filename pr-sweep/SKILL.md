@@ -5,6 +5,8 @@ description: Clear the open pull requests across Armaan's repos (my-portfolio, k
 
 # PR Sweep
 
+For one finished PR that should reach the live site, use `ship-live`. This skill is for clearing several.
+
 On 2026-10-27 one thread cleared six open PRs across four repos: some merged, one closed as superseded, one (ark-console #5) reworked to carry its change into a newer version of the app, and one fixed after a review bot found a bug that had already merged. It worked because it agreed a plan with Armaan before touching anything and handled each PR by what it needed. The same day, two other threads were changing files those PRs touched, which is where most of the risk was. This skill is that procedure.
 
 Written from the "Resolve all open pull requests" thread and the PR history of my-portfolio, ark-console, kazi_lab, and pm-options-consistency in October 2026. Not adapted from a third party.
