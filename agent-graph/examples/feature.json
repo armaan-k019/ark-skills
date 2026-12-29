@@ -1,0 +1,65 @@
+{
+  "goal": "Add a saved-papers page to Corvid, with an API route and a page that reads it",
+  "inputs": ["task.md"],
+  "final": ["report.md"],
+  "nodes": [
+    {
+      "id": "map_code", "role": "find the routes, components, and tables this touches",
+      "agent": "Explore", "model": "sonnet", "tools": "read only",
+      "inputs": ["task.md"], "outputs": ["code-map.md"],
+      "done_when": "every file named has a line number and a reason"
+    },
+    {
+      "id": "check_data", "role": "check the live schema has what the page needs",
+      "model": "sonnet", "tools": "Read, Bash (read only)",
+      "inputs": ["task.md"], "outputs": ["data-check.md"],
+      "done_when": "says which columns exist and whether a migration is needed"
+    },
+    {
+      "id": "plan", "role": "write the plan and the API contract",
+      "model": "opus", "tools": "Read, Write",
+      "inputs": ["task.md", "code-map.md", "data-check.md"], "outputs": ["plan.md", "contract.md"],
+      "done_when": "each slice lists its files and the check that proves it"
+    },
+    {
+      "id": "approve", "kind": "gate", "asks": "Is this the right plan?",
+      "inputs": ["plan.md"], "outputs": ["approved plan"]
+    },
+    {
+      "id": "build_api", "role": "build the route and its tests",
+      "model": "opus", "tools": "all", "worktree": true, "writes": ["apps/web/app/api/saved/"],
+      "inputs": ["approved plan", "contract.md"], "outputs": ["api branch"],
+      "done_when": "types pass and the route's tests pass"
+    },
+    {
+      "id": "build_page", "role": "build the page against the contract",
+      "model": "opus", "tools": "all", "worktree": true, "writes": ["apps/web/app/saved/", "apps/web/components/saved/"],
+      "inputs": ["approved plan", "contract.md"], "outputs": ["page branch"],
+      "done_when": "types pass and the page renders a sample response"
+    },
+    {
+      "id": "join", "role": "merge both branches into one and run every check",
+      "model": "opus", "tools": "all", "writes": ["apps/web/"],
+      "inputs": ["api branch", "page branch"], "outputs": ["feature branch", "checks.md"],
+      "done_when": "verify-before-done says DONE on the joined branch"
+    },
+    {
+      "id": "review_errors", "role": "look for swallowed errors in the diff",
+      "agent": "silent-failure-hunter", "model": "opus", "tools": "read only",
+      "inputs": ["feature branch"], "outputs": ["errors.md"],
+      "done_when": "each finding has a file and line, or it says none"
+    },
+    {
+      "id": "review_types", "role": "review the TypeScript and React changes",
+      "agent": "ts-reviewer", "model": "opus", "tools": "read only",
+      "inputs": ["feature branch"], "outputs": ["types.md"],
+      "done_when": "each finding has a file and line, or it says none"
+    },
+    {
+      "id": "finish", "role": "fix real findings (two rounds at most), open the PR, write the report",
+      "model": "opus", "tools": "all", "writes": ["apps/web/"],
+      "inputs": ["feature branch", "checks.md", "errors.md", "types.md"], "outputs": ["report.md"],
+      "done_when": "the PR is open, not merged, with checks run after the last fix"
+    }
+  ]
+}
