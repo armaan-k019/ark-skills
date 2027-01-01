@@ -58,7 +58,7 @@ If he asked to see it, open it: `open http://localhost:<port>/<page>`.
 
 1. **A preview link**, when the branch is pushed and Vercel builds it. It works anywhere and has HTTPS, which cameras, microphones, and location need. He may have to be signed in to Vercel on the phone. Check that the preview is for the newest commit.
 2. **The Mac's address on the same Wi-Fi.** Get it with `ipconfig getifaddr en0`. A Next dev server refuses its scripts to other addresses, so the page appears but does nothing. Serve a real build instead: `next build`, then `next start -p <port>`, which listens on the whole network. For Vite, use `npm run dev -- --host`. Test the address from the Mac first. If the phone cannot reach it, it is usually the macOS firewall prompt, or a campus or guest network that keeps devices apart, in which case use the preview link.
-3. **Phone size on the Mac**, when he only wants to see the layout: `screenshot-proof --only phone`. Say that it is a simulation.
+3. **Phone size on the Mac**, when he only wants to see the layout: `screenshot-proof --only phone`, or `phone-check` to test taps and swipes too. Say that it is a simulation.
 
 Anyone on the same network can open option 2, so stop it when he is done. Do not use it for kazi_lab without its access gate.
 

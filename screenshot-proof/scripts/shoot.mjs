@@ -8,7 +8,8 @@
 //                  <url>[=<label>] [<url>[=<label>] ...]
 //
 // Writes <dir>/<label>-desktop.png and <dir>/<label>-phone.png. The label defaults
-// to the URL path ("/demos/dlr" -> "demos-dlr", "/" -> "root").
+// to the URL path and query ("/demos/dlr" -> "demos-dlr", "/?take=a" -> "take-a", "/" -> "root").
+// An address with a query takes no label of its own.
 // Exits 1 if any page returned HTTP >= 400 or threw an uncaught error, so a
 // broken page cannot pass as a screenshot.
 
@@ -45,7 +46,8 @@ function parseArgs(argv) {
     else if (a === "--only") opts.only = argv[++i];
     else if (a.startsWith("--")) throw new Error(`unknown flag ${a}`);
     else {
-      const eq = a.indexOf("=", a.indexOf("://") + 3);
+      // In an address with a query, every "=" belongs to the query, so it takes no label.
+      const eq = a.includes("?") ? -1 : a.indexOf("=", a.indexOf("://") + 3);
       const url = eq > -1 ? a.slice(0, eq) : a;
       opts.targets.push({ url, label: eq > -1 ? a.slice(eq + 1) : labelFor(url) });
     }
@@ -58,7 +60,8 @@ function parseArgs(argv) {
 }
 
 function labelFor(url) {
-  const path = new URL(url).pathname.replace(/^\/+|\/+$/g, "");
+  const { pathname, search } = new URL(url);
+  const path = (pathname + search).replace(/^[/?]+|\/+$/g, "");
   return path ? path.replace(/[^a-z0-9]+/gi, "-").toLowerCase() : "root";
 }
 
@@ -82,7 +85,7 @@ async function shoot(browser, target, name, opts, outDir) {
     const main = document.querySelector("main");
     return main ? main.innerText.trim().split(/\s+/).filter(Boolean).length : null;
   });
-  const overflowX = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  const overflowX = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   const file = join(outDir, `${target.label}-${name}.png`);
   await page.screenshot({ path: file, fullPage: opts.full });
   await context.close();

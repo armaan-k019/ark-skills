@@ -23,6 +23,7 @@ node <ark-skills>/screenshot-proof/scripts/shoot.mjs --out <dir> \
 - Two viewports every time: desktop 1280 by 800 and phone 390 by 844 (the sizes `recruiter-demo-writer` uses). `--only desktop` or `--only phone` when one is all that changed.
 - `--full` for a full-page shot; default is what loads above the fold, which is what a first-time visitor sees.
 - Three.js, canvas, or animated pages need `--wait-for <css>` or `--wait <ms>`, or the shot catches an empty frame.
+- An address with a query (`"http://localhost:3000/?take=a"`) takes no `=label`; it is named from the query.
 - For a state that needs a click or typing (an open modal, a chat answer, a selected node), write a short Playwright step for that state instead of shooting the default page and describing the rest.
 
 The script prints, per page and viewport: HTTP status, rendered words in `<main>`, horizontal overflow, page errors, console errors, and failed requests. It exits 1 on any HTTP status of 400 or more or an uncaught page error. A failing page is a result to report, not a screenshot to send.
@@ -45,6 +46,7 @@ Say these plainly in the report instead of letting a picture imply them:
 
 - **Live API calls.** Cloud sessions in this project had no `ANTHROPIC_API_KEY`, so Warp and DLR were screenshotted with a stand-in response. Label any stand-in as one, and tell the person to load the deployed page once.
 - **Deployed behavior.** The cloud network policy blocked armaankazi.com and Vercel previews, so a local build is the closest check. Give the preview link for the person to open.
+- **Working on a phone.** The phone shot is Chromium at phone size. Taps, swipes, text fields, and Safari's engine are `phone-check`.
 - **Interaction.** A still shows one state. Hover, drag, and animation need a sequence of shots or a description of what was tested.
 
 ## Checklist

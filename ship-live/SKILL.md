@@ -89,7 +89,7 @@ Check the address people use, not only the `.vercel.app` one:
 - Write a path with a query as `"/x?tab=lab=200"`: the last `=` starts the expected code.
 - Put text from the change in at least one check. A 200 can be the old page from a cache or an error shown politely.
 - Include one page the change did not touch, and one that must stay locked if the site has a gate.
-- For anything visible, run `screenshot-proof` against the live address. It takes desktop and phone, and both count: look at each.
+- For anything visible, run `screenshot-proof` against the live address. It takes desktop and phone, and both count: look at each. If the change can be tapped or swiped, `phone-check` should have passed before the merge.
 - If server code or its packages changed, call each API route that imports them. An empty request that gets its normal 400 proves the route loads; a page that answers 200 does not.
 - If the change calls a model or writes data, make one real call when it is free or nearly so. Otherwise say it was not tested.
 
