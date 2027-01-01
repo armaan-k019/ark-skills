@@ -8,6 +8,7 @@
         "check-audit",
         "model-routing",
         "offline-tests",
+        "package-updates",
         "phased-build",
         "repo-cleanup",
         "repo-tuneup",
@@ -37,6 +38,7 @@
         "feature-teardown",
         "literature-review",
         "paper-corpus",
+        "paper-submission",
         "query-to-corpus",
         "relevance-profile",
         "scholar-evaluation"
@@ -64,6 +66,7 @@
       "id": "site-work",
       "label": "Site work",
       "members": [
+        "ai-route-guard",
         "design-bakeoff",
         "experience-lines",
         "kazi-lab-snapshot",
@@ -76,6 +79,7 @@
         "screenshot-proof",
         "ship-live",
         "site-cohesion",
+        "site-watch",
         "themed-rename"
       ]
     },

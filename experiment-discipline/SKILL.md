@@ -1,6 +1,6 @@
 ---
 name: experiment-discipline
-description: Run research experiments, ML training runs, and algorithm benchmarks so results are reproducible, compared against a baseline, reported with variance, and logged in an experiment ledger. Use when designing or running an experiment, benchmarking an algorithm or optimization (before/after, scaling with input size), training or evaluating a model, writing PyTorch training code, or reporting numbers in a paper, report, or README.
+description: Run research experiments, ML training runs, and algorithm benchmarks so results are reproducible, compared against a baseline, reported with variance, and logged in an experiment ledger. Use when designing or running an experiment, benchmarking an algorithm or optimization (before/after, scaling with input size), training or evaluating a model, writing PyTorch training code, asking how many runs are enough or whether a difference is real or luck, or reporting numbers in a paper, report, or README.
 ---
 
 # Experiment Discipline
@@ -33,6 +33,13 @@ Runs:              how many repeats, and why that is enough
 Decision rule:     what result changes what we do next
 ```
 
+**Settle these in the card, before the first result:**
+
+- **The smallest difference worth having.** Without one, any gap looks like a win.
+- **How many runs.** Do 5 or so pilot runs, then let `compare.py --worth` (Step 5) estimate the number, and run fresh ones. Do not stop early because it looks good, or add runs until it does. Both turn luck into a result.
+- **Who it has to beat.** The simple method, the current one, and the strongest recent rivals in that field's papers, each tuned with the same effort and given the same data. A win over a weak rival is not a win.
+- **One main measure.** Everything else is exploring, and is reported as that.
+
 ## Step 2: Make it reproducible
 
 - Commit code before a run you intend to report, and record the SHA. Uncommitted changes make the run unreproducible.
@@ -62,7 +69,24 @@ For timing and scaling work (for example, before and after an indexing or dedupl
 - Report metrics that match the question, with a confusion matrix or error breakdown, not only a single aggregate.
 - PyTorch checklist: code is device-agnostic (`torch.device(...)`, no hard-coded `.cuda()`); `model.eval()` and `torch.no_grad()` during evaluation; no `.item()` on a loss before `backward()`; save and load `state_dict`, not the whole model object; annotate tensor shapes in `forward`.
 
-## Step 5: Error analysis, then the next experiment
+## Step 5: Could it be luck?
+
+Put one run per row in a CSV, a column for each method:
+
+```sh
+python3 <this skill's directory>/scripts/compare.py results.csv --a baseline --b new --paired --worth 0.02
+```
+
+It prints the difference, a 95% interval, a p value, and how many runs it takes to see a difference that size. Lead with the difference and its interval. A p value alone says nothing about size.
+
+- **Pair when you can.** Same seeds, inputs, or folds for both methods, then `--paired`. It finds smaller differences with fewer runs.
+- **A row is an independent run.** Ten measurements from one trained model are one row, so average them first. Folds that share training data are not independent either, and make results look surer than they are.
+- **Same data, many tries.** Twenty comparisons give about one false win at p < 0.05. Count every variant, metric, and dataset you tried, report that number, and divide 0.05 by it for the claims you make. Then confirm the winner on data nobody has touched.
+- **"No difference shown" is not "the same".** Call two methods equal only when the whole interval is smaller than the difference worth having.
+- **Failed runs count.** Dropping crashes or outliers after seeing the results needs a rule written before.
+- Ratings by people, repeated measures on the same person, or yes/no outcomes need a different test. Say so, and look it up instead of forcing this one.
+
+## Step 6: Error analysis, then the next experiment
 
 After each run, look at the failures, not only the metric:
 
@@ -72,7 +96,7 @@ After each run, look at the failures, not only the metric:
 4. Turn each important failure into a regression test or a fixed evaluation case.
 5. Write the next experiment as a falsifiable hypothesis, not "improve performance".
 
-## Step 6: Keep the ledger
+## Step 7: Keep the ledger
 
 One entry per run you might cite, in `experiments.md` next to the code (or the path the project uses):
 
@@ -80,7 +104,8 @@ One entry per run you might cite, in `experiments.md` next to the code (or the p
 Run:            <date> <short sha> <config hash>
 Command:        <exact command>
 Change:         <what differs from the previous run>
-Result:         <primary measure: median (spread), n runs>
+Result:         <primary measure: median (spread), n runs; difference and 95% interval>
+Tried:          <how many variants, metrics, and datasets so far>
 Baseline:       <same measure for the baseline, same conditions>
 Guardrails:     <memory, correctness check result>
 Surprises:      <anything unexpected>
@@ -90,4 +115,6 @@ Next:           <next hypothesis>
 
 ## Reporting
 
-Any number that leaves the ledger (paper, report, README, slides) carries: the baseline, n runs, the spread, input sizes, hardware, and the commit. If any of those is missing, fix the run, not the sentence. Report the build, test, and lint checks around a run with `verify-before-done`, and record a choice of method, baseline, or dataset that someone will later ask about with `decision-records`.
+Any number that leaves the ledger (paper, report, README, slides) carries: the baseline, n runs, the spread, the interval on any claimed difference, input sizes, hardware, and the commit. If any of those is missing, fix the run, not the sentence. Report the build, test, and lint checks around a run with `verify-before-done`, and record a choice of method, baseline, or dataset that someone will later ask about with `decision-records`.
+
+`python3 experiment-discipline/scripts/test_compare.py` checks the script against known answers, and by simulation that false alarms stay near 5% and that the planned number of runs usually finds the effect.

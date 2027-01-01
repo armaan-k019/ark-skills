@@ -14,63 +14,63 @@
       "label": "Review and honesty",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 23
+      "line": 24
     },
     {
       "id": "research",
       "label": "Research",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 33
+      "line": 34
     },
     {
       "id": "skill-management",
       "label": "Skill management",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 46
+      "line": 48
     },
     {
       "id": "domain",
       "label": "Domain",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 55
+      "line": 57
     },
     {
       "id": "site-work",
       "label": "Site work",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 64
+      "line": 66
     },
     {
       "id": "learning",
       "label": "Learning",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 83
+      "line": 87
     },
     {
       "id": "vendored",
       "label": "Vendored",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 90
+      "line": 94
     },
     {
       "id": "agents",
       "label": "Agents",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 105
+      "line": 109
     },
     {
       "id": "hooks",
       "label": "Hooks",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 113
+      "line": 117
     }
   ],
   "nodes": [
@@ -106,6 +106,17 @@
       "description": "Design a graph of agents for a task and run it. Nodes are agents with a role, model, tools, inputs, and outputs; edges are the handoffs between them; independent work runs side by side. Produces a checked graph file, a Mermaid diagram, and a run plan, then carries it out with Claude Code subagents or a workflow. Use when asked to \"make an agent graph\", \"design a multi-agent workflow\", \"split this across agents\", \"run agents in parallel on this\", \"orchestrate this\", or when a task has several parts that do not depend on each other. Not the skills graph in viz/, which draws this repo.",
       "eval_status": "unmeasured",
       "family": "build-discipline",
+      "vendored": false
+    },
+    {
+      "id": "skill:ai-route-guard",
+      "kind": "skill",
+      "name": "ai-route-guard",
+      "path": "ai-route-guard/SKILL.md",
+      "lines": 67,
+      "description": "Check every public page or API route that calls a paid AI model, so a stranger or a script cannot run up the bill or misuse it. Use before a feature that calls a model goes public, when asked \"can someone run up my API bill?\", \"rate limit this\", or \"are my demos safe to leave up?\", or after a surprise charge. For a general security check of pending changes use the built-in security-review.",
+      "eval_status": "unmeasured",
+      "family": "site-work",
       "vendored": false
     },
     {
@@ -198,8 +209,8 @@
       "kind": "skill",
       "name": "experiment-discipline",
       "path": "experiment-discipline/SKILL.md",
-      "lines": 93,
-      "description": "Run research experiments, ML training runs, and algorithm benchmarks so results are reproducible, compared against a baseline, reported with variance, and logged in an experiment ledger. Use when designing or running an experiment, benchmarking an algorithm or optimization (before/after, scaling with input size), training or evaluating a model, writing PyTorch training code, or reporting numbers in a paper, report, or README.",
+      "lines": 120,
+      "description": "Run research experiments, ML training runs, and algorithm benchmarks so results are reproducible, compared against a baseline, reported with variance, and logged in an experiment ledger. Use when designing or running an experiment, benchmarking an algorithm or optimization (before/after, scaling with input size), training or evaluating a model, writing PyTorch training code, asking how many runs are enough or whether a difference is real or luck, or reporting numbers in a paper, report, or README.",
       "origin": {
         "from": "body",
         "text": "Adapted from ECC's `mle-workflow`, `pytorch-patterns`, and `benchmark` skills (MIT, see `licenses/ECC-LICENSE`). The production-deployment material (serving, canaries, monitoring) was dropped; this version is scoped to research and benchmarking.",
@@ -321,7 +332,7 @@
       "name": "model-routing",
       "path": "model-routing/SKILL.md",
       "lines": 64,
-      "description": "Decide which model a subagent runs on, when to end a long session and start a fresh one, and whether an eval is worth its cost, using the token counts ark-console reads from the transcripts. Use before spawning subagents for a run, when choosing a model for a named agent or a settings default, when a session has run for hours or its context is past 150k, before running a skill-creator eval, or when asked \"why is usage so high\" or \"which model should this agent use\".",
+      "description": "Decide which model a subagent runs on and whether an eval is worth its cost, using the token counts ark-console reads from the transcripts. Use before spawning subagents for a run, when choosing a model for a named agent or a settings default, before running a skill-creator eval, or when asked \"why is usage so high\" or \"which model should this agent use\". For when to compact or start a fresh session use strategic-compact.",
       "origin": {
         "from": "body",
         "text": "Written for this repo from the efficiency run of 2026-09-30 (ark-skills `docs/runs/2026-09-30-efficiency/`: PROGRESS.md, ROUTING.md, experiments.md) and ark-console's usage report (`lib/usage.js`). Every number below comes from that run; each names its window and source. This draft has not been evaluated; that is a separate decision.",
@@ -354,12 +365,34 @@
       "vendored": false
     },
     {
+      "id": "skill:package-updates",
+      "kind": "skill",
+      "name": "package-updates",
+      "path": "package-updates/SKILL.md",
+      "lines": 79,
+      "description": "Update a project's packages in small tested batches, with security fixes first and every step easy to undo. Use when asked to \"update dependencies\", \"fix the npm audit warnings\", \"upgrade Next / React / Python packages\", when GitHub flags a vulnerable package, or before returning to a project left alone for months. To add a new outside tool or skill use vet-third-party.",
+      "eval_status": "unmeasured",
+      "family": "build-discipline",
+      "vendored": false
+    },
+    {
       "id": "skill:paper-corpus",
       "kind": "skill",
       "name": "paper-corpus",
       "path": "paper-corpus/SKILL.md",
       "lines": 115,
       "description": "Turn an abstract or research question into a list of about 20 papers that really relate to it, using Corvid's (kazi_lab, formerly KaziLab) free search steps, with off-topic seeds and bot-check pages removed, and build the corpus only after Armaan approves the cost. Use when asked to \"find papers that relate to my abstract\", \"make a corpus for this paper\", \"what should I read for this\", \"add these papers to Corvid\", or to clean junk out of a corpus. For searching by hand outside Corvid use literature-review; for the rules on what may enter a corpus see query-to-corpus.",
+      "eval_status": "unmeasured",
+      "family": "research",
+      "vendored": false
+    },
+    {
+      "id": "skill:paper-submission",
+      "kind": "skill",
+      "name": "paper-submission",
+      "path": "paper-submission/SKILL.md",
+      "lines": 80,
+      "description": "Take a finished paper through the mechanical steps of submitting it, covering the venue's format rules, blind-review anonymity (including hidden PDF details), the upload, replies to reviewers, the final version, and sharing code or data. Use when asked \"is this ready to submit?\", \"check it's anonymous\", \"help me answer the reviewers\", \"prepare the camera-ready\", or \"release the code for this paper\". To judge or improve the writing use scholar-evaluation or review-paper.",
       "eval_status": "unmeasured",
       "family": "research",
       "vendored": false
@@ -518,7 +551,7 @@
       "name": "recruiter-demo-writer",
       "path": "recruiter-demo-writer/SKILL.md",
       "lines": 145,
-      "description": "Use when choosing, building, deepening, or reviewing a recruiter-facing demo page under src/app/demos/ in this portfolio (the pattern behind illoca, rho, midjourney, clay, warp, goodfire, fireworks, and the other cards in content/demos.ts). Covers picking the demo idea for a target company and checking it for hiring signal, not only the page itself. Triggers on requests like \"what demo should I build for [company],\" \"is this a good demo idea for [company],\" \"build the Warp demo,\" \"deepen the Whop page,\" \"add a demo for [company],\" \"write or cut the copy for [demo],\" or any request to add sections, rewrite copy, or extend an existing page in src/app/demos/. Also use when asked to review a demo page for consistency, tone, voice, hiring signal, or fabricated claims, when a demo has too much text (every demo page must render under 200 words) or looks AI-generated and needs trimming, and whenever a demo is being planned for a job application even if the page is not mentioned. Not for the older terracotta-palette project pages under src/app/projects/ (yield, fine-print), which follow a different template this skill does not cover.",
+      "description": "Use when choosing, building, deepening, or reviewing a recruiter-facing demo page under src/app/demos/ in this portfolio (the cards in content/demos.ts). Covers picking the demo idea for a target company and checking it for hiring signal, not only the page. Triggers on \"what demo should I build for [company]\", \"is this a good demo idea\", \"build the Warp demo\", \"deepen the Whop page\", \"write or cut the copy for [demo]\", or any request to add sections or rewrite copy in src/app/demos/. Also use to review a demo for consistency, voice, or fabricated claims, when it has too much text (every demo page must render under 200 words) or looks AI-generated, and when a demo is being planned for a job application even if the page is not mentioned. Not for the older project pages under src/app/projects/ (yield, fine-print), which follow another template.",
       "eval_status": "measured: 92%",
       "eval_line": 145,
       "family": "domain",
@@ -618,7 +651,7 @@
       "kind": "skill",
       "name": "screenshot-proof",
       "path": "screenshot-proof/SKILL.md",
-      "lines": 59,
+      "lines": 62,
       "description": "Take desktop and phone screenshots of a running web page with one script, check them, and hand them to the person as proof that a UI change works, saved where they can open them. Use after any user-visible change to a site or demo, before opening a PR for one, when asked for screenshots or \"show me what it looks like\", and when another skill (visual-loop, recruiter-demo-writer, verify-before-done) asks for a screenshot of a state.",
       "eval_status": "unmeasured",
       "family": "site-work",
@@ -653,6 +686,17 @@
       "path": "site-cohesion/SKILL.md",
       "lines": 57,
       "description": "Keep the four armaankazi.com sections (Website, Portfolio, Lab, Workflow) reading as one site when a route, page, demo, project, or section is added, renamed, moved, or removed. Lists every file that has to change together in my-portfolio, kazi_lab, and ark-skills, and how to check none was missed. Use for any change that adds or removes something a visitor can navigate to, touches the chooser, a section header, the home buttons, or the site guide birds, or when asked whether the sites are consistent.",
+      "eval_status": "unmeasured",
+      "family": "site-work",
+      "vendored": false
+    },
+    {
+      "id": "skill:site-watch",
+      "kind": "skill",
+      "name": "site-watch",
+      "path": "site-watch/SKILL.md",
+      "lines": 76,
+      "description": "Notice when a live site breaks between deploys, and get it working again. Use when asked to monitor or watch a site, \"tell me if it goes down\", \"is my site up?\", or \"the site is down / broken, fix it\", and to plan or practice a rollback. Not for checking a deploy that just went out (ship-live).",
       "eval_status": "unmeasured",
       "family": "site-work",
       "vendored": false
@@ -724,8 +768,8 @@
       "kind": "skill",
       "name": "strategic-compact",
       "path": "strategic-compact/SKILL.md",
-      "lines": 128,
-      "description": "Decide when to /compact, /clear, or start a fresh session, and write a handoff file first so nothing important is lost. Use at phase boundaries in long Claude Code sessions (research done, plan approved, milestone finished, debugging over, approach abandoned), when switching to unrelated work, when output quality starts slipping in a long session, or when asked to \"hand off\", \"wrap up this session\", or \"start fresh\". Also use it when work moves between surfaces (a planning chat to a Cowork session, Cowork to a terminal run, one chat to a new chat) and the next session needs the state in its first message.",
+      "lines": 129,
+      "description": "Decide when to /compact, /clear, or start a fresh session, and write a handoff file first so nothing important is lost. Use at phase boundaries in long Claude Code sessions (research done, plan approved, milestone finished, debugging over, approach abandoned), when switching to unrelated work, when a session has run for hours or output quality starts slipping, or when asked to \"hand off\", \"wrap up this session\", or \"start fresh\". Also use it when work moves between surfaces (a planning chat to a Cowork session, Cowork to a terminal run, one chat to a new chat) and the next session needs the state in its first message.",
       "origin": {
         "from": "body",
         "text": "Adapted from ECC's `strategic-compact` skill (MIT, see `licenses/ECC-LICENSE`). ECC's hook-driven suggestion script is not included; this version is the decision guide plus a handoff format.",
@@ -1076,6 +1120,17 @@
       ]
     },
     {
+      "id": "skill:ai-route-guard->skill:owner-steps:skill-skill",
+      "source": "skill:ai-route-guard",
+      "target": "skill:owner-steps",
+      "kind": "skill-skill",
+      "file": "ai-route-guard/SKILL.md",
+      "line": 40,
+      "lines": [
+        40
+      ]
+    },
+    {
       "id": "skill:capture-lessons->skill:skill-creator:skill-skill",
       "source": "skill:capture-lessons",
       "target": "skill:skill-creator",
@@ -1281,9 +1336,9 @@
       "target": "skill:decision-records",
       "kind": "skill-skill",
       "file": "experiment-discipline/SKILL.md",
-      "line": 93,
+      "line": 118,
       "lines": [
-        93
+        118
       ]
     },
     {
@@ -1292,9 +1347,9 @@
       "target": "skill:verify-before-done",
       "kind": "skill-skill",
       "file": "experiment-discipline/SKILL.md",
-      "line": 93,
+      "line": 118,
       "lines": [
-        93
+        118
       ]
     },
     {
@@ -1420,17 +1475,6 @@
       ]
     },
     {
-      "id": "skill:model-routing->skill:unattended-build:skill-skill",
-      "source": "skill:model-routing",
-      "target": "skill:unattended-build",
-      "kind": "skill-skill",
-      "file": "model-routing/SKILL.md",
-      "line": 35,
-      "lines": [
-        35
-      ]
-    },
-    {
       "id": "skill:model-routing->skill:visual-loop:skill-skill",
       "source": "skill:model-routing",
       "target": "skill:visual-loop",
@@ -1475,6 +1519,61 @@
       ]
     },
     {
+      "id": "skill:package-updates->skill:repo-cleanup:skill-skill",
+      "source": "skill:package-updates",
+      "target": "skill:repo-cleanup",
+      "kind": "skill-skill",
+      "file": "package-updates/SKILL.md",
+      "line": 38,
+      "lines": [
+        38
+      ]
+    },
+    {
+      "id": "skill:package-updates->skill:screenshot-proof:skill-skill",
+      "source": "skill:package-updates",
+      "target": "skill:screenshot-proof",
+      "kind": "skill-skill",
+      "file": "package-updates/SKILL.md",
+      "line": 60,
+      "lines": [
+        60
+      ]
+    },
+    {
+      "id": "skill:package-updates->skill:ship-live:skill-skill",
+      "source": "skill:package-updates",
+      "target": "skill:ship-live",
+      "kind": "skill-skill",
+      "file": "package-updates/SKILL.md",
+      "line": 73,
+      "lines": [
+        73
+      ]
+    },
+    {
+      "id": "skill:package-updates->skill:solo-repo-check:skill-skill",
+      "source": "skill:package-updates",
+      "target": "skill:solo-repo-check",
+      "kind": "skill-skill",
+      "file": "package-updates/SKILL.md",
+      "line": 14,
+      "lines": [
+        14
+      ]
+    },
+    {
+      "id": "skill:package-updates->skill:verify-before-done:skill-skill",
+      "source": "skill:package-updates",
+      "target": "skill:verify-before-done",
+      "kind": "skill-skill",
+      "file": "package-updates/SKILL.md",
+      "line": 20,
+      "lines": [
+        20
+      ]
+    },
+    {
       "id": "skill:paper-corpus->skill:prod-data-change:skill-skill",
       "source": "skill:paper-corpus",
       "target": "skill:prod-data-change",
@@ -1495,6 +1594,28 @@
       "line": 10,
       "lines": [
         10
+      ]
+    },
+    {
+      "id": "skill:paper-submission->skill:adversarial-review:skill-skill",
+      "source": "skill:paper-submission",
+      "target": "skill:adversarial-review",
+      "kind": "skill-skill",
+      "file": "paper-submission/SKILL.md",
+      "line": 52,
+      "lines": [
+        52
+      ]
+    },
+    {
+      "id": "skill:paper-submission->skill:experiment-discipline:skill-skill",
+      "source": "skill:paper-submission",
+      "target": "skill:experiment-discipline",
+      "kind": "skill-skill",
+      "file": "paper-submission/SKILL.md",
+      "line": 51,
+      "lines": [
+        51
       ]
     },
     {
@@ -2152,9 +2273,10 @@
       "target": "skill:phone-check",
       "kind": "skill-skill",
       "file": "screenshot-proof/SKILL.md",
-      "line": 49,
+      "line": 31,
       "lines": [
-        49
+        31,
+        52
       ]
     },
     {
@@ -2270,6 +2392,17 @@
       ]
     },
     {
+      "id": "skill:ship-live->skill:site-watch:skill-skill",
+      "source": "skill:ship-live",
+      "target": "skill:site-watch",
+      "kind": "skill-skill",
+      "file": "ship-live/SKILL.md",
+      "line": 108,
+      "lines": [
+        108
+      ]
+    },
+    {
       "id": "skill:ship-live->skill:verify-before-done:skill-skill",
       "source": "skill:ship-live",
       "target": "skill:verify-before-done",
@@ -2297,6 +2430,62 @@
       "target": "skill:screenshot-proof",
       "kind": "skill-skill",
       "file": "site-cohesion/SKILL.md",
+      "line": 55,
+      "lines": [
+        55
+      ]
+    },
+    {
+      "id": "skill:site-watch->skill:ai-route-guard:skill-skill",
+      "source": "skill:site-watch",
+      "target": "skill:ai-route-guard",
+      "kind": "skill-skill",
+      "file": "site-watch/SKILL.md",
+      "line": 42,
+      "lines": [
+        42
+      ]
+    },
+    {
+      "id": "skill:site-watch->skill:capture-lessons:skill-skill",
+      "source": "skill:site-watch",
+      "target": "skill:capture-lessons",
+      "kind": "skill-skill",
+      "file": "site-watch/SKILL.md",
+      "line": 57,
+      "lines": [
+        57
+      ]
+    },
+    {
+      "id": "skill:site-watch->skill:owner-steps:skill-skill",
+      "source": "skill:site-watch",
+      "target": "skill:owner-steps",
+      "kind": "skill-skill",
+      "file": "site-watch/SKILL.md",
+      "line": 26,
+      "lines": [
+        26,
+        40
+      ]
+    },
+    {
+      "id": "skill:site-watch->skill:prod-data-change:skill-skill",
+      "source": "skill:site-watch",
+      "target": "skill:prod-data-change",
+      "kind": "skill-skill",
+      "file": "site-watch/SKILL.md",
+      "line": 39,
+      "lines": [
+        39
+      ]
+    },
+    {
+      "id": "skill:site-watch->skill:ship-live:skill-skill",
+      "source": "skill:site-watch",
+      "target": "skill:ship-live",
+      "kind": "skill-skill",
+      "file": "site-watch/SKILL.md",
       "line": 55,
       "lines": [
         55
@@ -2429,6 +2618,17 @@
       "line": 91,
       "lines": [
         91
+      ]
+    },
+    {
+      "id": "skill:strategic-compact->skill:model-routing:skill-skill",
+      "source": "skill:strategic-compact",
+      "target": "skill:model-routing",
+      "kind": "skill-skill",
+      "file": "strategic-compact/SKILL.md",
+      "line": 22,
+      "lines": [
+        22
       ]
     },
     {

@@ -105,7 +105,7 @@ Not checked: <what, and why> | nothing
 Left for you: nothing | <one step>
 ```
 
-If the live site is broken, say that first, with the fastest way back (revert the PR, or promote the previous deployment in Vercel), and ask before doing it.
+If the live site is broken, say that first, with the fastest way back, and ask before doing it. `site-watch` Part 2 has the steps, including why new merges stop going live after a rollback.
 
 ## Checklist
 

@@ -17,7 +17,7 @@ Personal Claude Code skills library. Reusable instructions that shape how Claude
 
 - **spec-writing**: Writes or checks the SPEC a multi-phase run builds against: numbered phases, acceptance criteria as commands that fail until the work is done, decide-yourself and stop-and-ask lists, and which criteria are taste.
 - **visual-loop**: Runs taste work (layout, type, color) as short rounds: the human looks and decides, the session builds only that, and each decision becomes a check.
-- **model-routing**: Which model a subagent runs on, when to start a fresh session, and whether an eval is worth its cost, from token counts measured on this machine.
+- **model-routing**: Which model a subagent runs on and whether an eval is worth its cost, from token counts measured on this machine.
 
 ### Everyday workflow skills
 
@@ -56,7 +56,7 @@ Written in November 2026 from the patterns that repeated across the armaankazi.c
 - **adversarial-review**: Independent reviewers for high-stakes output. Dual review (two fresh reviewers must both pass, max 3 rounds) or a generator-evaluator loop with a scored rubric and plateau stop. Includes pass@k vs pass^k.
 - **literature-review**: Logged, reproducible literature search with verified citations, including architecture and computational design sources (CumInCAD, EDRA). Unverifiable citations are dropped, not softened.
 - **scholar-evaluation**: Finds the weak spots in a draft and orders the fixes, with claim-by-claim citation checks. For a named venue's accept or reject verdict use `review-paper`; for whether an idea is new use `review-proposal`.
-- **experiment-discipline**: Experiment cards, reproducibility (SHA, config, seeds, hardware), benchmarking method (correctness first, warm-up, repeats, median and spread, input scaling), and an experiment ledger.
+- **experiment-discipline**: Experiment cards, reproducibility (SHA, config, seeds, hardware), benchmarking method (correctness first, warm-up, repeats, median and spread, input scaling), fair rivals, how many runs are enough, and an experiment ledger. `scripts/compare.py` says whether a difference could be luck.
 - **capture-lessons**: Extracts transferable lessons after failures into `LESSONS.md`, merges duplicates by root cause, and proposes promoting repeated lessons into CLAUDE.md rules, hooks, or skills.
 - **decision-records**: Short decision records in `docs/decisions/` (context, decision, alternatives, consequences), written only with approval.
 - **skill-audit**: Measures installed skills, agents, and CLAUDE.md with `scripts/inventory.py` and recommends keep, improve, merge, or retire.
@@ -75,6 +75,15 @@ Written in January 2027 from one tile redesign and two phone passes on live site
 
 - **design-bakeoff**: Before a visual change goes in, builds three different working takes on a draft PR, viewable side by side with a switch while the live site stays as it is, recommends one, and puts in only the one Armaan picks.
 - **phone-check**: Tests a page at phone size without Xcode. `scripts/phone-check.mjs` runs WebKit as three iPhones (overflow, tap targets, covered buttons, text fields, reduced motion) and real touch swipes in Chromium, with the browsers installed in a temporary folder. It always says it was not a physical phone.
+
+### Gap skills
+
+Written in January 2027 to cover things that had not gone wrong yet, not adapted from a third party. The scripts are tested; the skills have not been evaluated against a no-skill baseline.
+
+- **site-watch**: Notices when a live site breaks between deploys and gets it back. `scripts/watch.sh` looks once, and speaks only after two failures in a row or on recovery. Sets nothing up without a yes.
+- **ai-route-guard**: Checks every public route that calls a paid model for limits per visitor and per day, input and output size, and what a visitor can control, then proves a limit with a fake model.
+- **package-updates**: Updates packages in small tested batches, security first, each one easy to undo.
+- **paper-submission**: Format rules, blind-review checks, replies to reviewers, the final version, and the code release. `scripts/pdf_check.py` finds names hidden in a PDF, on this machine.
 
 ### Learning skills
 
@@ -191,9 +200,11 @@ ark-skills/
 ├── unattended-build/
 │   └── SKILL.md
 ├── phased-build/, adversarial-review/, literature-review/,
-│   scholar-evaluation/, experiment-discipline/, capture-lessons/,
+│   scholar-evaluation/, capture-lessons/,
 │   decision-records/
 │   └── SKILL.md
+├── experiment-discipline/
+│   └── SKILL.md, scripts/compare.py, scripts/test_compare.py
 ├── skill-audit/
 │   └── SKILL.md, scripts/inventory.py
 ├── vet-third-party/
@@ -226,6 +237,12 @@ ark-skills/
 │   └── SKILL.md, scripts/solo_check.py, scripts/test_solo_check.py
 ├── offline-tests/
 │   └── SKILL.md, scripts/offline.sh, scripts/test_offline.py
+├── site-watch/
+│   └── SKILL.md, scripts/watch.sh, scripts/test_watch.py
+├── paper-submission/
+│   └── SKILL.md, scripts/pdf_check.py, scripts/test_pdf_check.py
+├── ai-route-guard/, package-updates/
+│   └── SKILL.md
 ├── phone-check/
 │   └── SKILL.md, scripts/phone-check.mjs, scripts/test-phone-check.mjs, scripts/fixtures/
 ├── repo-tuneup/, run-it-here/, owner-steps/, experience-lines/, repo-cleanup/,
