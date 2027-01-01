@@ -64,9 +64,11 @@
       "id": "site-work",
       "label": "Site work",
       "members": [
+        "design-bakeoff",
         "experience-lines",
         "kazi-lab-snapshot",
         "owner-steps",
+        "phone-check",
         "pr-sweep",
         "prod-data-change",
         "project-status",

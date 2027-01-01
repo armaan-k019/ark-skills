@@ -29,7 +29,7 @@ Look at your own screenshots before sending them. Reports are evidence, not veri
 
 The author's rounds came as numbered items with values: "F6 Typography and color. Family labels: uppercase, letterspaced, 11 px, gray. Node labels: 13 px minimum." Build each item as written and nothing else visual; "Styling is still mine." Something that looks off but was not asked for goes in the round's report as an observation, not into the code.
 
-If the request is vague ("make it look better"), do not choose for the human. Show the artifact (Step 2), say what you observe, and ask what to change, item by item. Keep a round small: the author's rounds had three, three, and two items. Lead with the few observations that matter most and list the rest as notes, instead of asking about all of them at once.
+If the request is vague ("make it look better"), do not choose for the human. Show the artifact (Step 2), say what you observe, and ask what to change, item by item. Keep a round small: the author's rounds had three, three, and two items. Lead with the few observations that matter most and list the rest as notes, instead of asking about all of them at once. If he has turned the whole look down, or asks for options, run `design-bakeoff` and come back here with the pick.
 
 ## Step 4: Check each item before building it
 

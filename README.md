@@ -69,6 +69,13 @@ Written in November 2026 from ideas in [morluto/rea](https://github.com/morluto/
 - **feature-teardown**: Works out how a feature in someone else's web app, Electron app, or repo actually works, then rebuilds it as original code. A question checklist, a finding ledger that keeps observed, inferred, and unknown apart, one probe to split competing explanations, a behavior-only spec card, contract tests first, and `scripts/overlap.py`, which flags code the rebuild shares with the donor.
 - **check-audit**: Audits a repo's existing tests and CI for checks that cannot fail. `scripts/scan_checks.py` finds leads (exit codes masked by a pipe or `|| true`, `continue-on-error`, stub test scripts, `.only`, skips), then each suspicion is settled by a mutant in a scratch worktree before it is called a defect.
 
+### Design and phone skills
+
+Written in January 2027 from one tile redesign and two phone passes on live sites, not adapted from a third party. The script is tested; the skills have not been evaluated against a no-skill baseline.
+
+- **design-bakeoff**: Before a visual change goes in, builds three different working takes on a draft PR, viewable side by side with a switch while the live site stays as it is, recommends one, and puts in only the one Armaan picks.
+- **phone-check**: Tests a page at phone size without Xcode. `scripts/phone-check.mjs` runs WebKit as three iPhones (overflow, tap targets, covered buttons, text fields, reduced motion) and real touch swipes in Chromium, with the browsers installed in a temporary folder. It always says it was not a physical phone.
+
 ### Learning skills
 
 - **explain-ladder**: Explains a concept in five rungs: ELI5, analogy (each with a "where it breaks" line), real names mapped onto the analogy, the mechanism with a worked example, and full depth with sources. Pauses after the analogy rung so the reader picks how deep to go. Rung names and order are stable so other skills can build on them. Written in November 2026, not adapted from a third party.
@@ -219,8 +226,10 @@ ark-skills/
 │   └── SKILL.md, scripts/solo_check.py, scripts/test_solo_check.py
 ├── offline-tests/
 │   └── SKILL.md, scripts/offline.sh, scripts/test_offline.py
+├── phone-check/
+│   └── SKILL.md, scripts/phone-check.mjs, scripts/test-phone-check.mjs, scripts/fixtures/
 ├── repo-tuneup/, run-it-here/, owner-steps/, experience-lines/, repo-cleanup/,
-│   spec-writing/, visual-loop/, model-routing/
+│   spec-writing/, visual-loop/, model-routing/, design-bakeoff/
 │   └── SKILL.md
 ├── contexts/
 │   └── dev.md, review.md, research.md

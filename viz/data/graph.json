@@ -49,28 +49,28 @@
       "label": "Learning",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 81
+      "line": 83
     },
     {
       "id": "vendored",
       "label": "Vendored",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 88
+      "line": 90
     },
     {
       "id": "agents",
       "label": "Agents",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 103
+      "line": 105
     },
     {
       "id": "hooks",
       "label": "Hooks",
       "rule": "families.json",
       "file": "viz/scripts/families.json",
-      "line": 111
+      "line": 113
     }
   ],
   "nodes": [
@@ -169,6 +169,17 @@
       },
       "eval_status": "unmeasured",
       "family": "review-and-honesty",
+      "vendored": false
+    },
+    {
+      "id": "skill:design-bakeoff",
+      "kind": "skill",
+      "name": "design-bakeoff",
+      "path": "design-bakeoff/SKILL.md",
+      "lines": 106,
+      "description": "Before a visual change goes in, build three genuinely different working takes of it, viewable side by side on a preview with a switch while the live site stays as it is, recommend one, then put in only the one Armaan picks. Use when asked to redo, redesign, or replace a tile, hero, section, mascot, or page look, when a design was called bad, generic, templated, or \"vibe coded\", when he is \"not a fan\" of something without saying what he wants, or when asked for options, versions, takes, or a few directions. Not for small tweaks with known values or rounds on a look already chosen (visual-loop).",
+      "eval_status": "unmeasured",
+      "family": "site-work",
       "vendored": false
     },
     {
@@ -374,6 +385,17 @@
       },
       "eval_status": "unmeasured",
       "family": "build-discipline",
+      "vendored": false
+    },
+    {
+      "id": "skill:phone-check",
+      "kind": "skill",
+      "name": "phone-check",
+      "path": "phone-check/SKILL.md",
+      "lines": 96,
+      "description": "Test a web page at phone size before saying it works, using Safari's engine as three iPhones and real touch swipes in Chromium, with no Xcode needed. Checks tap targets, covered buttons, sideways overflow, text fields that zoom or ignore typing, swipes that get stuck on a map or canvas, and reduced motion. Use after any visible change to a site, before calling a page done or live, when told \"it's buggy on my phone\", \"does it work on mobile?\", or \"check it on a phone\", and for any page with a canvas, map, modal, form, or fixed bar. For plain pictures use screenshot-proof; to open a page on his own phone use run-it-here.",
+      "eval_status": "unmeasured",
+      "family": "site-work",
       "vendored": false
     },
     {
@@ -596,7 +618,7 @@
       "kind": "skill",
       "name": "screenshot-proof",
       "path": "screenshot-proof/SKILL.md",
-      "lines": 57,
+      "lines": 59,
       "description": "Take desktop and phone screenshots of a running web page with one script, check them, and hand them to the person as proof that a UI change works, saved where they can open them. Use after any user-visible change to a site or demo, before opening a PR for one, when asked for screenshots or \"show me what it looks like\", and when another skill (visual-loop, recruiter-demo-writer, verify-before-done) asks for a screenshot of a state.",
       "eval_status": "unmeasured",
       "family": "site-work",
@@ -1132,6 +1154,95 @@
       ]
     },
     {
+      "id": "skill:design-bakeoff->skill:decision-records:skill-skill",
+      "source": "skill:design-bakeoff",
+      "target": "skill:decision-records",
+      "kind": "skill-skill",
+      "file": "design-bakeoff/SKILL.md",
+      "line": 93,
+      "lines": [
+        93
+      ]
+    },
+    {
+      "id": "skill:design-bakeoff->skill:impeccable:skill-skill",
+      "source": "skill:design-bakeoff",
+      "target": "skill:impeccable",
+      "kind": "skill-skill",
+      "file": "design-bakeoff/SKILL.md",
+      "line": 12,
+      "lines": [
+        12
+      ]
+    },
+    {
+      "id": "skill:design-bakeoff->skill:phone-check:skill-skill",
+      "source": "skill:design-bakeoff",
+      "target": "skill:phone-check",
+      "kind": "skill-skill",
+      "file": "design-bakeoff/SKILL.md",
+      "line": 60,
+      "lines": [
+        60
+      ]
+    },
+    {
+      "id": "skill:design-bakeoff->skill:screenshot-proof:skill-skill",
+      "source": "skill:design-bakeoff",
+      "target": "skill:screenshot-proof",
+      "kind": "skill-skill",
+      "file": "design-bakeoff/SKILL.md",
+      "line": 60,
+      "lines": [
+        60
+      ]
+    },
+    {
+      "id": "skill:design-bakeoff->skill:ship-live:skill-skill",
+      "source": "skill:design-bakeoff",
+      "target": "skill:ship-live",
+      "kind": "skill-skill",
+      "file": "design-bakeoff/SKILL.md",
+      "line": 91,
+      "lines": [
+        91
+      ]
+    },
+    {
+      "id": "skill:design-bakeoff->skill:solo-repo-check:skill-skill",
+      "source": "skill:design-bakeoff",
+      "target": "skill:solo-repo-check",
+      "kind": "skill-skill",
+      "file": "design-bakeoff/SKILL.md",
+      "line": 34,
+      "lines": [
+        34
+      ]
+    },
+    {
+      "id": "skill:design-bakeoff->skill:verify-before-done:skill-skill",
+      "source": "skill:design-bakeoff",
+      "target": "skill:verify-before-done",
+      "kind": "skill-skill",
+      "file": "design-bakeoff/SKILL.md",
+      "line": 91,
+      "lines": [
+        91
+      ]
+    },
+    {
+      "id": "skill:design-bakeoff->skill:visual-loop:skill-skill",
+      "source": "skill:design-bakeoff",
+      "target": "skill:visual-loop",
+      "kind": "skill-skill",
+      "file": "design-bakeoff/SKILL.md",
+      "line": 12,
+      "lines": [
+        12,
+        88
+      ]
+    },
+    {
       "id": "skill:experience-lines->skill:adversarial-review:skill-skill",
       "source": "skill:experience-lines",
       "target": "skill:adversarial-review",
@@ -1475,6 +1586,18 @@
       "line": 59,
       "lines": [
         59
+      ]
+    },
+    {
+      "id": "skill:phone-check->skill:run-it-here:skill-skill",
+      "source": "skill:phone-check",
+      "target": "skill:run-it-here",
+      "kind": "skill-skill",
+      "file": "phone-check/SKILL.md",
+      "line": 29,
+      "lines": [
+        29,
+        88
       ]
     },
     {
@@ -1955,6 +2078,17 @@
       ]
     },
     {
+      "id": "skill:run-it-here->skill:phone-check:skill-skill",
+      "source": "skill:run-it-here",
+      "target": "skill:phone-check",
+      "kind": "skill-skill",
+      "file": "run-it-here/SKILL.md",
+      "line": 61,
+      "lines": [
+        61
+      ]
+    },
+    {
       "id": "skill:run-it-here->skill:screenshot-proof:skill-skill",
       "source": "skill:run-it-here",
       "target": "skill:screenshot-proof",
@@ -2010,6 +2144,17 @@
       "line": 18,
       "lines": [
         18
+      ]
+    },
+    {
+      "id": "skill:screenshot-proof->skill:phone-check:skill-skill",
+      "source": "skill:screenshot-proof",
+      "target": "skill:phone-check",
+      "kind": "skill-skill",
+      "file": "screenshot-proof/SKILL.md",
+      "line": 49,
+      "lines": [
+        49
       ]
     },
     {
@@ -2076,6 +2221,17 @@
       "line": 34,
       "lines": [
         34
+      ]
+    },
+    {
+      "id": "skill:ship-live->skill:phone-check:skill-skill",
+      "source": "skill:ship-live",
+      "target": "skill:phone-check",
+      "kind": "skill-skill",
+      "file": "ship-live/SKILL.md",
+      "line": 92,
+      "lines": [
+        92
       ]
     },
     {
@@ -2420,6 +2576,17 @@
       "line": 37,
       "lines": [
         37
+      ]
+    },
+    {
+      "id": "skill:visual-loop->skill:design-bakeoff:skill-skill",
+      "source": "skill:visual-loop",
+      "target": "skill:design-bakeoff",
+      "kind": "skill-skill",
+      "file": "visual-loop/SKILL.md",
+      "line": 32,
+      "lines": [
+        32
       ]
     },
     {
