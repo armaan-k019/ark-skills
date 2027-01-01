@@ -1,6 +1,6 @@
 ---
 name: model-routing
-description: Decide which model a subagent runs on, when to end a long session and start a fresh one, and whether an eval is worth its cost, using the token counts ark-console reads from the transcripts. Use before spawning subagents for a run, when choosing a model for a named agent or a settings default, when a session has run for hours or its context is past 150k, before running a skill-creator eval, or when asked "why is usage so high" or "which model should this agent use".
+description: Decide which model a subagent runs on and whether an eval is worth its cost, using the token counts ark-console reads from the transcripts. Use before spawning subagents for a run, when choosing a model for a named agent or a settings default, before running a skill-creator eval, or when asked "why is usage so high" or "which model should this agent use". For when to compact or start a fresh session use strategic-compact.
 ---
 
 # Model Routing
@@ -26,13 +26,13 @@ The rule: mechanical work (running commands, collecting output, grading assertio
 - **Eval test runs use the model the skill is meant for,** on both arms. Running them cheaper changes what is measured.
 - **Do not claim a saving the data does not show.** In that experiment sonnet was faster (median 39.0 s against 54.5 s) and processed fewer tokens by the transcript count (median 329,044 against 413,398), but finished with a larger context (median 87,404 against 47,798 on the harness's per-subagent figure). On a subscription, dollars per token do not apply; which of those matters is the plan's limits, which the transcripts do not record.
 
-## Step 2: Start a fresh session before the context gets long
+## Step 2: What a long context costs
 
 Every turn re-reads the whole context from cache, so a turn costs about as much as the context is long.
 
 - In the 24 hours to 2026-09-30 18:00 UTC, main-session messages averaged 552,444 tokens each (312,131,243 tokens over 565 messages), and cache reads were 94.1% of all tokens. Peak contexts were 69,708 to 963,753 over five sessions, four of them above 300,000.
 - In the 7 days to the same time, 86.8% of tokens were in messages with more than 150,000 tokens of context, and 99.7% were in sessions longer than 8 hours (10 sessions).
-- So: when a session's context passes about 150k, or the work moves to a new phase, write the handoff (PROGRESS.md in `unattended-build`, the handoff in `strategic-compact`) and continue in a fresh session. A fresh session reads the handoff once instead of the whole history on every turn.
+- So past about 150k a fresh session is cheaper. `strategic-compact` decides when and how to hand over.
 - Delegating a large read to a subagent keeps it out of the main context; the subagent's own context is discarded when it returns. That is a reason to delegate reads, separate from which model the subagent uses.
 
 ## Step 3: Know what an eval costs before running one

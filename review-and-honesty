@@ -1,0 +1,139 @@
+{
+  "families": [
+    {
+      "id": "build-discipline",
+      "label": "Build discipline",
+      "members": [
+        "agent-graph",
+        "check-audit",
+        "model-routing",
+        "offline-tests",
+        "package-updates",
+        "phased-build",
+        "repo-cleanup",
+        "repo-tuneup",
+        "solo-repo-check",
+        "spec-writing",
+        "strategic-compact",
+        "unattended-build",
+        "verify-before-done",
+        "visual-loop"
+      ]
+    },
+    {
+      "id": "review-and-honesty",
+      "label": "Review and honesty",
+      "members": [
+        "adversarial-review",
+        "capture-lessons",
+        "decision-records",
+        "honest-refusal"
+      ]
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "members": [
+        "experiment-discipline",
+        "feature-teardown",
+        "literature-review",
+        "paper-corpus",
+        "paper-submission",
+        "query-to-corpus",
+        "relevance-profile",
+        "scholar-evaluation"
+      ]
+    },
+    {
+      "id": "skill-management",
+      "label": "Skill management",
+      "members": [
+        "skill-audit",
+        "skill-creator",
+        "vet-third-party"
+      ]
+    },
+    {
+      "id": "domain",
+      "label": "Domain",
+      "members": [
+        "gpu-pod-rebuild",
+        "recruiter-demo-writer",
+        "scroll-world"
+      ]
+    },
+    {
+      "id": "site-work",
+      "label": "Site work",
+      "members": [
+        "ai-route-guard",
+        "design-bakeoff",
+        "experience-lines",
+        "kazi-lab-snapshot",
+        "owner-steps",
+        "phone-check",
+        "pr-sweep",
+        "prod-data-change",
+        "project-status",
+        "run-it-here",
+        "screenshot-proof",
+        "ship-live",
+        "site-cohesion",
+        "site-watch",
+        "themed-rename"
+      ]
+    },
+    {
+      "id": "learning",
+      "label": "Learning",
+      "members": [
+        "explain-ladder"
+      ]
+    },
+    {
+      "id": "vendored",
+      "label": "Vendored",
+      "members": [
+        "impeccable",
+        "ponytail",
+        "ponytail-audit",
+        "ponytail-debt",
+        "ponytail-gain",
+        "ponytail-help",
+        "ponytail-review",
+        "review-paper",
+        "review-proposal"
+      ]
+    },
+    {
+      "id": "agents",
+      "label": "Agents",
+      "members": [
+        "silent-failure-hunter",
+        "ts-reviewer"
+      ]
+    },
+    {
+      "id": "hooks",
+      "label": "Hooks",
+      "members": [
+        "block-no-verify",
+        "config-protection",
+        "no-em-dash"
+      ]
+    }
+  ],
+  "vendored": [
+    "impeccable",
+    "ponytail",
+    "ponytail-audit",
+    "ponytail-debt",
+    "ponytail-gain",
+    "ponytail-help",
+    "ponytail-review",
+    "review-paper",
+    "review-proposal",
+    "scroll-world",
+    "skill-creator"
+  ]
+}

@@ -107,9 +107,10 @@ const GAP = 50;
 
 // Columns per family: start at ceil(sqrt(n)) and widen until the last row holds
 // more than one member (ceil(sqrt(n)) alone leaves a lone member for n = 3 or 7).
-function familyColumns(n) {
+// `extra` starts wider, for a canvas that boxes this tall would not fill.
+function familyColumns(n, extra = 0) {
   if (n <= 1) return 1;
-  let cols = Math.ceil(Math.sqrt(n));
+  let cols = Math.min(n, Math.ceil(Math.sqrt(n)) + extra);
   while (cols < n && n % cols === 1) cols += 1;
   return cols;
 }
@@ -134,11 +135,17 @@ function packRows(shapes, width) {
 }
 
 function familyCells(families, aspect = 1) {
+  const normal = bestPacking(families, aspect, 0);
+  const wide = bestPacking(families, aspect, 1);
+  return (wide.scale > normal.scale + 1e-9 ? wide : normal).cells;
+}
+
+function bestPacking(families, aspect, extra) {
   const shapes = families
     .map((f, index) => ({ f, index }))
     .sort((a, b) => b.f.count - a.f.count || a.index - b.index)
     .map(({ f }) => {
-      const c = familyColumns(f.count);
+      const c = familyColumns(f.count, extra);
       const r = Math.max(1, Math.ceil(f.count / c));
       return { id: f.id, count: f.count, cols: c, rows: r, w: c * SLOT.w, h: r * SLOT.h };
     });
@@ -153,7 +160,7 @@ function familyCells(families, aspect = 1) {
       best = { scale, fill, cells: packed.cells };
     }
   }
-  return best.cells;
+  return best;
 }
 
 function layoutFamilies(cy, graph) {

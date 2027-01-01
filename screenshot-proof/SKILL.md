@@ -28,7 +28,7 @@ node <ark-skills>/screenshot-proof/scripts/shoot.mjs --out <dir> \
 
 The script prints, per page and viewport: HTTP status, rendered words in `<main>`, horizontal overflow, page errors, console errors, and failed requests. It exits 1 on any HTTP status of 400 or more or an uncaught page error. A failing page is a result to report, not a screenshot to send.
 
-`shoot.mjs` loads Playwright from wherever Node can resolve it. In Claude Code cloud sessions Chromium and Playwright are preinstalled. On a Mac, run it from a project that has Playwright installed.
+`shoot.mjs` loads Playwright from wherever Node can resolve it. In Claude Code cloud sessions Chromium and Playwright are preinstalled. On a Mac, run it from a project that has Playwright installed, or from the temporary folder in `phone-check` Step 1.
 
 ## Step 3: Look at every image yourself
 
@@ -36,7 +36,10 @@ Open each PNG and check it before anyone else sees it. Things those threads caug
 
 ## Step 4: Save where the person can open it
 
-In a project, save to the shared folder under a subfolder named for the work: `/mnt/project-files/<topic>/<label>-desktop.png`, for example `dlr-demo/` or `home-buttons/`. Re-read the folder after writing, since it is a network mount. Outside a project, save to the session's scratchpad or the repo's ignored output folder. Never commit screenshots to the app repo unless asked.
+- **On the Mac:** a folder named for the work outside the repo, such as `~/Pictures/<topic>/`, or the session's own output folder if it has one. `/tmp` is fine for shots only you look at.
+- **In a claude.ai cloud project** (when `/mnt/project-files` exists): `/mnt/project-files/<topic>/`. Re-read the folder after writing, since it is a network mount.
+
+Never commit screenshots to the app repo unless asked.
 
 Attach the files to the reply that reports the change. Name the state each one shows ("chat open after asking about demos, phone").
 
@@ -55,5 +58,5 @@ Say these plainly in the report instead of letting a picture imply them:
 - Desktop and phone, unless only one changed.
 - The script exited 0, or its failures are in the report.
 - You opened every image.
-- Files are in the project folder (or scratchpad), named by label and viewport, and attached to the reply with the state each shows.
+- Files are where the person can open them, named by label and viewport, and attached to the reply with the state each shows.
 - Anything the screenshots cannot prove is stated.

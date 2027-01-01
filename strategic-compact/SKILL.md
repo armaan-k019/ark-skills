@@ -1,6 +1,6 @@
 ---
 name: strategic-compact
-description: Decide when to /compact, /clear, or start a fresh session, and write a handoff file first so nothing important is lost. Use at phase boundaries in long Claude Code sessions (research done, plan approved, milestone finished, debugging over, approach abandoned), when switching to unrelated work, when output quality starts slipping in a long session, or when asked to "hand off", "wrap up this session", or "start fresh". Also use it when work moves between surfaces (a planning chat to a Cowork session, Cowork to a terminal run, one chat to a new chat) and the next session needs the state in its first message.
+description: Decide when to /compact, /clear, or start a fresh session, and write a handoff file first so nothing important is lost. Use at phase boundaries in long Claude Code sessions (research done, plan approved, milestone finished, debugging over, approach abandoned), when switching to unrelated work, when a session has run for hours or output quality starts slipping, or when asked to "hand off", "wrap up this session", or "start fresh". Also use it when work moves between surfaces (a planning chat to a Cowork session, Cowork to a terminal run, one chat to a new chat) and the next session needs the state in its first message.
 ---
 
 # Strategic Compact
@@ -19,6 +19,7 @@ Adapted from ECC's `strategic-compact` skill (MIT, see `licenses/ECC-LICENSE`). 
 | Implementation to testing | Usually keep going | Tests reference the code just written |
 | Debugging finished, next feature | Compact | Stack traces and dead ends pollute the next task |
 | Approach abandoned | Compact or fresh session | Stop the failed reasoning from anchoring the retry |
+| Context past about 150k tokens | Handoff file, then fresh session at the next natural break | Every turn re-reads all of it (`model-routing` Step 2 has the measurements) |
 | Unrelated task | `/clear` or fresh session | Nothing from the old task helps |
 | Quality slipping (repeats itself, forgets earlier constraints) | Handoff file, then fresh session | A new session from a good handoff beats a compacted old one |
 
